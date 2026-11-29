@@ -18,6 +18,20 @@ function completeCampusProfile(profile){
  const name=String(profile?.display_name||'').trim();
  return name.split(/\s+/).length>=2&&Boolean(normalizeCampusPhone(profile?.phone))&&validUniversity(profile?.university);
 }
+function authReturnTarget(){
+ const explicit=new URLSearchParams(window.location.search).get('retour');
+ if(explicit==='concours'||explicit==='vendre')return explicit;
+ try{if(sessionStorage.getItem('campus_return_to_listing')==='1')return 'vendre';if(sessionStorage.getItem('campus_return_to_rewards')==='1')return 'concours'}catch{}
+ return null;
+}
+function authReturnUrl(){
+ const target=authReturnTarget();
+ return window.location.origin+'/compte'+(target?'?retour='+target:'');
+}
+function returnToRewards(){
+ try{sessionStorage.removeItem('campus_return_to_rewards')}catch{}
+ window.location.replace('/concours#participation');
+}
 export default function Account(){
  const sb=useMemo(()=>{let u=process.env.NEXT_PUBLIC_SUPABASE_URL,k=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;return u&&k?createClient(u,k):null},[]);
  const [user,setUser]=useState(null),[loading,setLoading]=useState(true),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[signupFirstName,setSignupFirstName]=useState(''),[signupLastName,setSignupLastName]=useState(''),[signupPhone,setSignupPhone]=useState(''),[mode,setMode]=useState('login'),[notice,setNotice]=useState(''),[noticeKind,setNoticeKind]=useState('info'),[busy,setBusy]=useState(false),[active,setActive]=useState('achats'),[confirmPassword,setConfirmPassword]=useState(''),[signupUniversity,setSignupUniversity]=useState(''),[acceptedPolicies,setAcceptedPolicies]=useState(false),[resumeListing,setResumeListing]=useState(false);
@@ -45,11 +59,9 @@ export default function Account(){
   if(typeof window==='undefined')return;
   const params=new URLSearchParams(window.location.search);
   const target=params.get('onglet');
-  if(params.get('retour')==='concours'){try{sessionStorage.setItem('campus_return_to_rewards','1')}catch{};setMode(params.get('mode')==='signup'?'signup':'login');}
+  if(params.get('retour')==='concours'){try{sessionStorage.setItem('campus_return_to_rewards','1')}catch{};if(params.get('mode')==='signup')setMode('signup');}
   if(['achats','ventes','annonces','profil','notifications'].includes(target))setActive(target);
-  let pending=false;
-  try{pending=sessionStorage.getItem('campus_return_to_listing')==='1'}catch{}
-  if(params.get('retour')==='vendre'||pending)setResumeListing(true);
+  setResumeListing(authReturnTarget()==='vendre');
  },[]);
  useEffect(()=>{
   if(!resumeListing||loading||!user||mode==='recovery'||!sb)return;
@@ -68,14 +80,14 @@ export default function Account(){
   })();
   return()=>{active=false};
  },[resumeListing,loading,user?.id,mode,sb]);
- useEffect(()=>{if(!sb||!user||loading||resumeListing||mode==='recovery')return;let pending=false;try{pending=sessionStorage.getItem('campus_return_to_rewards')==='1'||new URLSearchParams(location.search).get('retour')==='concours'}catch{}if(!pending)return;let active=true;sb.from('campus_profiles').select('display_name,phone,university').eq('user_id',user.id).maybeSingle().then(({data,error})=>{if(active&&!error&&completeCampusProfile(data)){try{sessionStorage.removeItem('campus_return_to_rewards')}catch{}window.location.replace('/concours')}else if(active){setActive('profil')}});return()=>{active=false}},[sb,user?.id,loading,resumeListing,mode,profile.display_name,profile.phone,profile.university]);
+ useEffect(()=>{if(!sb||!user||loading||resumeListing||mode==='recovery')return;if(authReturnTarget()!=='concours')return;let active=true;sb.from('campus_profiles').select('display_name,phone,university').eq('user_id',user.id).maybeSingle().then(({data,error})=>{if(active&&!error&&completeCampusProfile(data)){returnToRewards()}else if(active){setActive('profil')}});return()=>{active=false}},[sb,user?.id,loading,resumeListing,mode,profile.display_name,profile.phone,profile.university]);
  useEffect(()=>{if(!sb||!user)return;const interval=setInterval(async()=>{const {data,error}=await sb.from('campus_notifications').select('id,kind,title,body,read_at,listing_id,created_at').order('created_at',{ascending:false}).limit(50);if(!error)setNotifications(data||[])},25000);return()=>clearInterval(interval)},[sb,user?.id]);
  async function markNotificationRead(id){if(!sb)return;const when=new Date().toISOString();const {error}=await sb.from('campus_notifications').update({read_at:when}).eq('id',id);if(error){setNotice('Impossible de marquer cette notification comme lue.');return}setNotifications(old=>old.map(item=>item.id===id?{...item,read_at:when}:item))}
  function changeMode(next){setMode(next);setNotice('');setNoticeKind('info');setPassword('');setConfirmPassword('');setAcceptedPolicies(false)}
  async function auth(e){e.preventDefault();if(!sb){setNotice("Le service de connexion est momentanément indisponible.");setNoticeKind('error');return;}setBusy(true);setNotice('');setNoticeKind('info');try{
   const cleanEmail=email.trim().toLowerCase();
   if(mode==='forgot'){
-   const {error}=await sb.auth.resetPasswordForEmail(cleanEmail,{redirectTo:window.location.origin+'/compte'});
+   const {error}=await sb.auth.resetPasswordForEmail(cleanEmail,{redirectTo:authReturnUrl()});
    if(error)throw error;
    setNotice("Si cette adresse est associée à un compte, tu recevras un e-mail pour réinitialiser ton mot de passe. Pense à vérifier les spams.");
    setNoticeKind('success');return;
@@ -99,7 +111,7 @@ export default function Account(){
    if(!studentPhone)throw {code:'invalid_campus_phone'};
    if(!validUniversity(signupUniversity))throw {code:'missing_campus_school'};
    if(password.length<8)throw {code:'weak_password'};
-   const {data,error}=await sb.auth.signUp({email:cleanEmail,password,options:{emailRedirectTo:window.location.origin+(resumeListing?'/compte?retour=vendre':new URLSearchParams(window.location.search).get('retour')==='concours'?'/compte?retour=concours':'/compte'),data:{campus_signup:'true',campus_first_name:firstName,campus_last_name:lastName,campus_display_name:(firstName+' '+lastName).slice(0,100),campus_phone:studentPhone,campus_university:signupUniversity,campus_terms_version:'2026-11-17-v1',campus_privacy_version:'2026-11-17-v1',campus_policy_accepted_at:new Date().toISOString()}}});
+   const {data,error}=await sb.auth.signUp({email:cleanEmail,password,options:{emailRedirectTo:authReturnUrl(),data:{campus_signup:'true',campus_first_name:firstName,campus_last_name:lastName,campus_display_name:(firstName+' '+lastName).slice(0,100),campus_phone:studentPhone,campus_university:signupUniversity,campus_terms_version:'2026-11-17-v1',campus_privacy_version:'2026-11-17-v1',campus_policy_accepted_at:new Date().toISOString()}}});
    if(error)throw error;
    if(data?.session&&data?.user){setUser(data.user);await refresh(data.user);setNotice("Bienvenue sur CAMPUS ! Ton profil étudiant est enregistré.");setNoticeKind('success');setActive('profil');}
    else{setNotice("Vérifie ta boîte e-mail et les spams. Si cette adresse peut être inscrite, tu recevras un lien de confirmation avant de pouvoir te connecter.");setNoticeKind('success');setPassword('');}
@@ -112,7 +124,7 @@ export default function Account(){
   setNotice(error?.code==='policies_required'?"Accepte les conditions générales et confirme avoir pris connaissance de la politique de confidentialité pour créer ton compte.":error?.code==='missing_campus_school'?"Choisis ton université avant de créer ton compte.":error?.code==='missing_campus_name'?"Indique ton prénom et ton nom (au moins deux caractères chacun).":error?.code==='invalid_campus_phone'?"Saisis un numéro congolais valide, par exemple +243 9XX XXX XXX.":error?.code==='password_mismatch'?"Les deux mots de passe sont différents. Saisis le même mot de passe dans les deux champs.":authMessage(error,mode));
   setNoticeKind('error');
  }finally{setBusy(false)}}
- async function resendConfirmation(){if(!sb||!email.trim())return;setBusy(true);setNotice('');try{const {error}=await sb.auth.resend({type:'signup',email:email.trim().toLowerCase(),options:{emailRedirectTo:window.location.origin+(resumeListing?'/compte?retour=vendre':'/compte')}});if(error)throw error;setNotice("Si ton adresse attend une confirmation, un nouveau message sera envoyé. Vérifie ta boîte e-mail et tes spams.");setNoticeKind('success')}catch(error){setNotice(authMessage(error,'signup'));setNoticeKind('error')}finally{setBusy(false)}}
+ async function resendConfirmation(){if(!sb||!email.trim())return;setBusy(true);setNotice('');try{const {error}=await sb.auth.resend({type:'signup',email:email.trim().toLowerCase(),options:{emailRedirectTo:authReturnUrl()}});if(error)throw error;setNotice("Si ton adresse attend une confirmation, un nouveau message sera envoyé. Vérifie ta boîte e-mail et tes spams.");setNoticeKind('success')}catch(error){setNotice(authMessage(error,'signup'));setNoticeKind('error')}finally{setBusy(false)}}
  async function perform(functionName,args){if(!sb)return;setBusy(true);setNotice('');const {error}=await sb.rpc(functionName,args);setNotice(error?error.message:'Opération enregistrée.');if(!error)await refresh(user);setBusy(false)}
  async function saveProfile(e){e.preventDefault();
  const displayName=String(profile.display_name||'').trim().replace(/\s+/g,' ');
@@ -123,7 +135,7 @@ export default function Account(){
  const updatedProfile={...profile,display_name:displayName.slice(0,100),phone:studentPhone};
  setBusy(true);const {error}=await sb.from('campus_profiles').upsert({...updatedProfile,user_id:user.id},{onConflict:'user_id'});
  setBusy(false);
- if(!error){setProfile(updatedProfile);if(resumeListing){try{sessionStorage.removeItem('campus_return_to_listing')}catch{}window.location.replace('/vendre?reprendre=1');return;}}
+ if(!error){setProfile(updatedProfile);if(resumeListing){try{sessionStorage.removeItem('campus_return_to_listing')}catch{}window.location.replace('/vendre?reprendre=1');return;}if(authReturnTarget()==='concours'){returnToRewards();return;}}
  setNotice(error?'Impossible d’enregistrer ton profil. Réessaie.':'Profil mis à jour. Tes préférences seront utilisées pour les annonces CAMPUS.');
  setNoticeKind(error?'error':'success');
 }
