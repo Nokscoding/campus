@@ -45,7 +45,7 @@ export default function Account(){
   if(typeof window==='undefined')return;
   const params=new URLSearchParams(window.location.search);
   const target=params.get('onglet');
-  if(params.get('retour')==='concours'){try{sessionStorage.setItem('campus_return_to_rewards','1')}catch{};setMode('signup');}
+  if(params.get('retour')==='concours'){try{sessionStorage.setItem('campus_return_to_rewards','1')}catch{};setMode(params.get('mode')==='signup'?'signup':'login');}
   if(['achats','ventes','annonces','profil','notifications'].includes(target))setActive(target);
   let pending=false;
   try{pending=sessionStorage.getItem('campus_return_to_listing')==='1'}catch{}
