@@ -28,12 +28,14 @@ function track(type='page_view'){
   let attribution={};
   try{attribution=JSON.parse(sessionStorage.getItem(ATTRIBUTION)||'{}')||{}}catch{}
   const isWhatsAppContest=location.pathname.replace(/\/$/,'')==='/concours'&&params.has('wa');
-  const utmSource=isWhatsAppContest?'whatsapp_concours':limited(params.get('utm_source'),80);
+  const isTikTokContest=location.pathname.replace(/\/$/,'')==='/concours'&&params.has('tt');
+  const contestSource=isWhatsAppContest?'whatsapp_concours':isTikTokContest?'tiktok_concours':'';
+  const utmSource=contestSource||limited(params.get('utm_source'),80);
   if(!attribution.source||utmSource){
    attribution={
     source:utmSource||(ref&&!ref.endsWith('campus-rdc.com')?ref:'direct'),
-    medium:isWhatsAppContest?'social':limited(params.get('utm_medium'),80),
-    campaign:isWhatsAppContest?'gta6_giveaway':limited(params.get('utm_campaign'),100),
+    medium:contestSource?'social':limited(params.get('utm_medium'),80),
+    campaign:contestSource?'gta6_giveaway':limited(params.get('utm_campaign'),100),
     referrer:ref
    };
    sessionStorage.setItem(ATTRIBUTION,JSON.stringify(attribution));
