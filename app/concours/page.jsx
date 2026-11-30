@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {createClient} from '@supabase/supabase-js';
 
 const cover='https://www.rockstargames.com/VI/_next/static/media/Official_Cover_Art_landscape.12.uu2irr.2_a.jpg?akim=1&imdensity=1&imwidth=3840';
-const mark='/brand/campus-clair.webp';
+const mark='https://res.cloudinary.com/jrgtsxkt/image/upload/f_auto,q_auto,w_96,h_96,c_fill/v1794856878/campus/brand/approved-ribbon-mark.png';
 const pad=n=>String(n).padStart(2,'0');
 const date=v=>new Date(v).toLocaleString('fr-FR',{timeZone:'Africa/Lubumbashi',dateStyle:'long',timeStyle:'short'});
 function Icon({type}){const paths={user:<><circle cx="12" cy="8" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></>,box:<><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10"/></>,shield:<><path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6zM8 12l3 3 5-6"/></>,alert:<><path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6zM12 8v5"/><circle cx="12" cy="16.5" r=".7" fill="currentColor" stroke="none"/></>,share:<><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="m8 10 8-4M8 14l8 4"/></>,check:<path d="m5 12 4 4 10-10"/>,clock:<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,gift:<><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8C3 8 5 0 9 3l3 5c9 0 7-8 3-5z"/></>};return <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]||paths.gift}</svg>}
