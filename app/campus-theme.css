@@ -22,8 +22,8 @@ html[data-campus-theme="dark"] .campus-theme-toggle:hover{background:#303036}
 .campus-theme-floating{position:fixed;top:12px;right:12px;z-index:80}
 .erp-sidebar .campus-theme-toggle,.erp-mobile-brand .campus-theme-toggle{margin-left:auto}
 .erp-sidebar .campus-theme-toggle{flex-basis:30px;width:30px;height:30px;color:#eeeef2;background:#35274f;border-color:#4e3e68}
-.campus-fullscreen-loader .campus-startup-logo{width:min(23vw,112px);height:auto;border-radius:22%;animation:campusLogoPulse 1.15s ease-in-out infinite alternate}
 html[data-campus-theme="dark"] .campus-fullscreen-loader{background:#101014}
-@keyframes campusLogoPulse{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.campus-fullscreen-loader .campus-startup-logo{animation:none}}
 @media(max-width:480px){.site-header .campus-theme-toggle{width:30px;height:30px;flex-basis:30px}.site-header .campus-theme-toggle svg{width:17px;height:17px}}
+
+/* Preserve the original two-part Campus loader in both themes. */
+html[data-campus-theme="dark"] .campus-fullscreen-loader .lg-top{fill:#fff}
