@@ -22,7 +22,7 @@ export default function Contact(){
   else{setMessage('Signalement envoyé à l’équipe CAMPUS. Merci !');setSubject('');setDescription('');}
   setBusy(false);
  }
- return <><header className="site-header"><Link href="/" className="brand">CAMPUS</Link><nav><Link href="/" className="nav-explore">Accueil</Link><CampusProfileShortcut/><CampusNotificationBell/></nav></header>
+ return <><header className="site-header"><Link href="/" className="brand"><img className="brand-image" src="/brand/campus-clair.webp" width="40" height="40" alt=""/><span>CAMPUS</span></Link><nav><Link href="/" className="nav-explore">Accueil</Link><CampusProfileShortcut/><CampusNotificationBell/></nav></header>
  <main className="campus-contact-page">
   <div className="campus-contact-hero"><span className="overline">ASSISTANCE CAMPUS</span><h1>Besoin d’aide ?</h1><p>Pour tes annonces, commandes ou livraisons sur le campus, notre équipe est disponible via WhatsApp ou e-mail.</p></div>
   <div className="campus-contact-methods">
