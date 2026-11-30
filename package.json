@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/prepare-campus.cjs && next dev",
+    "build": "node scripts/prepare-campus.cjs && next build",
     "start": "next start"
   },
   "dependencies": {
@@ -12,6 +12,8 @@
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "@supabase/supabase-js": "^2.57.0",
-    "web-push": "4.0.0"
+    "web-push": "4.0.0",
+    "sharp": "^0.34.3",
+    "postcss": "^8.5.6"
   }
 }

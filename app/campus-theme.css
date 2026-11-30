@@ -1,0 +1,29 @@
+/* CAMPUS — shared neutral dark identity */
+html[data-campus-theme="dark"]{color-scheme:dark;--purple:#ad95f5;--ink:#f5f5f7;--dark:#f5f5f7;--muted:#a1a1aa;--paper:#101014;--surface:#19191d;--line:#303036;--campus-surface:#19191d;--campus-border:#303036;--campus-text:#f5f5f7}
+html[data-campus-theme="dark"] body{background:#101014;color:#f5f5f7}
+html[data-campus-theme="dark"] .site-header,html[data-campus-theme="dark"] .hero,html[data-campus-theme="dark"] .listings-section,html[data-campus-theme="dark"] .auth-view{background:#101014}
+html[data-campus-theme="dark"] .footer,html[data-campus-theme="dark"] .erp-sidebar,html[data-campus-theme="dark"] .erp-mobile-brand{background:#121216;color:#f5f5f7}
+html[data-campus-theme="dark"] .erp-sidebar{border-right:1px solid #303036}
+html[data-campus-theme="dark"] .erp-sidebar nav button{color:#c8c8cf}
+html[data-campus-theme="dark"] .erp-sidebar nav button:hover,html[data-campus-theme="dark"] .erp-sidebar nav button.active{background:#302a3c;color:#fff}
+html[data-campus-theme="dark"] .erp-sidebar nav{scrollbar-color:#66636f #121216}
+html[data-campus-theme="dark"] .erp-sidebar nav::-webkit-scrollbar-track{background:#121216}
+html[data-campus-theme="dark"] .erp-sidebar nav::-webkit-scrollbar-thumb{background:#66636f}
+html[data-campus-theme="dark"] .sell-banner{background:#211e29;color:#fff;border:1px solid #36323e}
+html[data-campus-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),html[data-campus-theme="dark"] textarea,html[data-campus-theme="dark"] select{color:#f5f5f7}
+html[data-campus-theme="dark"] input::placeholder,html[data-campus-theme="dark"] textarea::placeholder{color:#92929c}
+html[data-campus-theme="dark"] img[src="/brand/campus-clair.webp"]{content:url('/brand/campus-sombre.webp')}
+html[data-campus-theme="dark"] .brand{color:#f5f5f7}
+.campus-theme-toggle{display:inline-grid;place-items:center;flex:0 0 35px;width:35px;height:35px;padding:0;border-radius:10px;border:1px solid #ded9e8;background:#f7f5fa;color:#36294f;cursor:pointer}
+.campus-theme-toggle:hover{background:#eeeaf5}
+.campus-theme-toggle:focus-visible{outline:2px solid #9465e5;outline-offset:2px}
+html[data-campus-theme="dark"] .campus-theme-toggle{background:#232328;border-color:#38383e;color:#eeeef2}
+html[data-campus-theme="dark"] .campus-theme-toggle:hover{background:#303036}
+.campus-theme-floating{position:fixed;top:12px;right:12px;z-index:80}
+.erp-sidebar .campus-theme-toggle,.erp-mobile-brand .campus-theme-toggle{margin-left:auto}
+.erp-sidebar .campus-theme-toggle{flex-basis:30px;width:30px;height:30px;color:#eeeef2;background:#35274f;border-color:#4e3e68}
+html[data-campus-theme="dark"] .campus-fullscreen-loader{background:#101014}
+@media(max-width:480px){.site-header .campus-theme-toggle{width:30px;height:30px;flex-basis:30px}.site-header .campus-theme-toggle svg{width:17px;height:17px}}
+
+/* Preserve the original two-part Campus loader in both themes. */
+html[data-campus-theme="dark"] .campus-fullscreen-loader .lg-top{fill:#fff}
