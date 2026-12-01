@@ -27,3 +27,8 @@ html[data-campus-theme="dark"] .campus-fullscreen-loader{background:#101014}
 
 /* Preserve the original two-part Campus loader in both themes. */
 html[data-campus-theme="dark"] .campus-fullscreen-loader .lg-top{fill:#fff}
+
+/* Temporary Christmas identity. Original brand files and startup loader are unchanged. */
+img[src="/brand/campus-clair.webp"]{content:url('/brand/campus-noel-clair.svg');object-fit:contain}
+html[data-campus-theme="dark"] img[src="/brand/campus-clair.webp"],img[src="/brand/campus-sombre.webp"]{content:url('/brand/campus-noel-sombre.svg');object-fit:contain}
+.brand-image{border-radius:0;object-fit:contain}
