@@ -1,0 +1,27 @@
+/* Mon espace : onglets toujours visibles, commandes annulées rangées, profil lisible */
+.student-tabs button{position:relative}
+.student-tab-icon{position:relative;display:none}
+.student-tab-icon b{position:absolute;top:-7px;right:-11px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#d9591b;color:#ffffff;font-size:11px;font-weight:800}
+@media(min-width:641px){.student-tabs button{display:inline-flex;align-items:center;gap:9px}.student-tab-icon{display:grid}.student-tab-icon svg{width:18px;height:18px}}
+@media(max-width:640px){
+ .student-dashboard .student-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:0 8px 12px;overflow:visible}
+ .student-dashboard .student-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:8px 2px;font-size:12px}
+ .student-tab-icon{display:grid}
+ .account-form{margin-left:0;margin-right:0}
+ .sell-page .student-dashboard{margin-top:22px}
+}
+.campus-cancelled{border:1px solid #ebe6f4;border-radius:14px;background:#faf9fd}
+.campus-cancelled summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:10px 16px;font-size:14px;font-weight:700;color:#625876;cursor:pointer;list-style:none}
+.campus-cancelled summary::-webkit-details-marker{display:none}
+.campus-cancelled summary b{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:8px;background:#ebe5f5;font-size:13px}
+.campus-cancelled ul{margin:0;padding:0 16px 8px;list-style:none}
+.campus-cancelled li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #ebe6f4;font-size:14px;color:#625876}
+.campus-cancelled li span{min-width:0;overflow-wrap:anywhere}.campus-cancelled li small{flex:none;font-size:13px}
+.student-dashboard .profile-form{padding-bottom:16px}
+.profile-form label{margin-top:4px;font-size:14px}
+.profile-save .button{width:100%;min-height:52px;font-size:15px}
+.profile-save p{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#eaf7ef;color:#1f6b45;font-size:14px;line-height:1.5}
+.profile-save p.is-error{background:#fff0ee;color:#97342a}
+.student-dashboard .campus-push-panel{margin:8px 25px 18px}
+.profile-logout{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 25px 22px;padding:0;border:0;background:transparent;color:#a8323f;font-size:15px;font-weight:750;cursor:pointer}
+@media(max-width:640px){.student-dashboard .campus-push-panel{margin:4px 18px 14px}.profile-logout{margin:0 18px 18px}}

@@ -1,5 +1,9 @@
 'use client';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useMemo,useRef,useState} from 'react';
+import {decodePhoto} from '../lib/listing-photos';
+import CampusSheet from './CampusSheet';
+import {CampusIcon} from './CampusIcon';
+import './CampusAvatarSheet.css';
 export const CAMPUS_AVATARS=[
  {id:'avatar-01',label:'Inès'},
  {id:'avatar-02',label:'Malik'},
@@ -29,47 +33,38 @@ export function AvatarVisual({choice,photoUrl,className='',label,size='regular'}
  {!css&&!(choice==='custom'&&photoUrl)&&<span aria-hidden="true">C</span>}
  </span>;
 }
-function getFileName(file){return (file?.name||'').slice(0,70)}
 async function imageToWebp(file){
- if(!file||!file.type.startsWith('image/'))throw Error('Choisis une image au format JPG, PNG ou photo de ta galerie.');
- if(file.size>8*1024*1024)throw Error('La photo doit faire moins de 8 Mo.');
- let image,cleanup=()=>{};
+ if(!file?.size)throw Error('Cette photo est vide. Télécharge-la d’abord sur ton téléphone si elle est dans Google Photos ou iCloud.');
+ if(file.size>45*1024*1024)throw Error('La photo est trop lourde (45 Mo maximum).');
+ let decoded;
+ try{decoded=await decodePhoto(file)}catch{throw Error('Ce format de photo ne s’ouvre pas sur ton appareil. Fais une capture d’écran de la photo et importe la capture.')}
  try{
-  try{image=await createImageBitmap(file)}catch{
-   const url=URL.createObjectURL(file);
-   const img=new Image();img.src=url;
-   try{await img.decode();image=img;cleanup=()=>URL.revokeObjectURL(url)}
-   catch{URL.revokeObjectURL(url);throw Error('Ce format de photo ne peut pas être ouvert sur ton appareil. Essaie une image JPEG ou PNG.')}
-  }
-  const w=image.width||image.naturalWidth,h=image.height||image.naturalHeight;
-  if(!w||!h)throw Error('Image invalide.');
-  const square=Math.min(w,h),sx=(w-square)/2,sy=(h-square)/2;
-  const canvas=document.createElement('canvas');canvas.width=400;canvas.height=400;
+  const square=Math.min(decoded.width,decoded.height),canvas=document.createElement('canvas');
+  canvas.width=canvas.height=400;
   const ctx=canvas.getContext('2d',{alpha:false});
-  if(!ctx)throw Error("Impossible de préparer la photo sur cet appareil.");
-  ctx.drawImage(image,sx,sy,square,square,0,0,400,400);
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.82));
-  if(!blob||blob.type!=='image/webp')throw Error('Le format WebP est indisponible sur cet appareil.');
-  if(blob.size>524288)throw Error('La photo reste trop lourde après optimisation. Choisis une autre photo.');
+  if(!ctx)throw Error('Impossible de préparer la photo sur cet appareil.');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,400,400);
+  ctx.drawImage(decoded.source,(decoded.width-square)/2,(decoded.height-square)/2,square,square,0,0,400,400);
+  const encode=type=>new Promise(resolve=>canvas.toBlob(resolve,type,0.82));
+  let blob=await encode('image/webp');
+  if(!blob||blob.type!=='image/webp'){
+   const jpeg=await encode('image/jpeg');
+   if(!jpeg)throw Error('Impossible de préparer la photo sur cet appareil.');
+   const response=await fetch('/api/avatar',{method:'POST',headers:{'content-type':'image/jpeg'},body:jpeg});
+   if(!response.ok)throw Error('La photo n’a pas pu être convertie. Réessaie dans un instant.');
+   blob=new Blob([await response.arrayBuffer()],{type:'image/webp'});
+  }
+  if(blob.size>524288)throw Error('La photo reste trop lourde. Choisis une autre photo.');
   return blob;
- }finally{image?.close?.();cleanup()}
+ }finally{decoded.release()}
 }
 export default function AvatarPicker({sb,user,profile,onSaved}){
- const [saving,setSaving]=useState(false),[message,setMessage]=useState(''),[status,setStatus]=useState('info'),[preview,setPreview]=useState(null);
- const input=useRef(null),previewClose=useRef(null);
+ const [saving,setSaving]=useState(false),[message,setMessage]=useState(''),[status,setStatus]=useState('info'),[open,setOpen]=useState(false),[picked,setPicked]=useState(null);
+ const input=useRef(null);
  const current=profile.avatar_choice;
  const photoUrl=useMemo(()=>current==='custom'?avatarUrl(sb,profile.avatar_path,profile.avatar_updated_at):null,[sb,current,profile.avatar_path,profile.avatar_updated_at]);
- const previewLabel=CAMPUS_AVATARS.find(item=>item.id===preview)?.label||(preview==='custom'?'Ma photo personnelle':'Photo de profil');
- useEffect(()=>{
-  if(!preview)return;
-  const before=document.activeElement;
-  const originalOverflow=document.body.style.overflow;
-  document.body.style.overflow='hidden';
-  previewClose.current?.focus();
-  const escape=e=>{if(e.key==='Escape')setPreview(null)};
-  document.addEventListener('keydown',escape);
-  return()=>{document.removeEventListener('keydown',escape);document.body.style.overflow=originalOverflow;before?.focus?.()};
- },[preview]);
+ const shown=picked||current,changed=Boolean(picked&&picked!==current);
+ const show=()=>{setPicked(null);setMessage('');setOpen(true)};
  function notifyAvatarChange(data){
   onSaved(data);
   if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('campus:avatar-updated',{detail:{userId:user.id,avatar_choice:data.avatar_choice,avatar_path:data.avatar_path,avatar_updated_at:data.avatar_updated_at}}));
@@ -85,12 +80,12 @@ export default function AvatarPicker({sb,user,profile,onSaved}){
    const date=new Date().toISOString();
    const {data,error}=await sb.from('campus_profiles').upsert({user_id:user.id,avatar_choice:id,avatar_path:null,avatar_updated_at:date},{onConflict:'user_id'}).select('avatar_choice,avatar_path,avatar_updated_at').single();
    if(error)throw error;
-   notifyAvatarChange(data);setPreview(null);setStatus('success');setMessage('Avatar enregistré.');
+   notifyAvatarChange(data);setPicked(null);setOpen(false);setStatus('success');setMessage('Avatar enregistré.');
   }catch(e){setStatus('error');setMessage(e.message||"L'avatar n'a pas pu être enregistré.")}
   finally{setSaving(false)}
  }
  async function uploadCustom(event){
-  const file=event.target.files?.[0];event.target.value='';
+  const field=event.currentTarget,file=field.files?.[0];
   if(!file||!sb||!user||saving)return;
   setSaving(true);setStatus('info');setMessage('Préparation de ta photo…');
   try{
@@ -102,36 +97,22 @@ export default function AvatarPicker({sb,user,profile,onSaved}){
    const date=new Date().toISOString();
    const {data,error}=await sb.from('campus_profiles').upsert({user_id:user.id,avatar_choice:'custom',avatar_path:path,avatar_updated_at:date},{onConflict:'user_id'}).select('avatar_choice,avatar_path,avatar_updated_at').single();
    if(error)throw error;
-   notifyAvatarChange(data);setStatus('success');setMessage('Ta photo de profil a été enregistrée.');
+   notifyAvatarChange(data);setPicked(null);setOpen(false);setStatus('success');setMessage('Ta photo de profil a été enregistrée.');
   }catch(e){setStatus('error');setMessage(e.message||'Impossible de téléverser la photo.')}
-  finally{setSaving(false)}
+  finally{setSaving(false);try{field.value=''}catch{}}
  }
- return <section className="campus-avatar-picker" aria-label="Photo de profil">
-  <div className="campus-avatar-top"><button type="button" className="campus-avatar-current-zoom" disabled={!current} onClick={()=>setPreview(current)} aria-label="Agrandir ma photo de profil actuelle" title="Agrandir la photo"><AvatarVisual choice={current} photoUrl={photoUrl} size="large"/></button><div><strong>Ma photo de profil</strong><p>Choisis un personnage CAMPUS ou importe ta propre photo.</p><span className="campus-avatar-note">Touche une photo pour l'afficher en grand, puis choisis-la. Ton avatar est visible sur CAMPUS.</span></div></div>
-  <div className="campus-avatar-grid" role="group" aria-label="Choisir un avatar parmi 11 illustrations">
-   {CAMPUS_AVATARS.map(item=><button type="button" key={item.id} aria-label={'Voir en grand : '+item.label} aria-pressed={current===item.id} title={'Agrandir : '+item.label} className={'campus-avatar-item'+(current===item.id?' selected':'')} disabled={saving} onClick={()=>setPreview(item.id)}><AvatarVisual choice={item.id} label={item.label}/>{current===item.id&&<span className="campus-avatar-check" aria-hidden="true">✓</span>}</button>)}
-  </div>
-  <div className="campus-avatar-upload">
-   <button type="button" disabled={saving} className="campus-avatar-upload-button" onClick={()=>input.current?.click()}>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 17v3h16v-3"/></svg>
-    {saving?'Enregistrement…':'Importer ma photo'}
-   </button>
-   <input ref={input} type="file" accept="image/*,.heic,.heif" aria-label="Importer une photo personnelle" onChange={uploadCustom} hidden/>
-   <small>JPG, PNG ou photo de galerie · 8 Mo maximum · cadrage carré automatique.</small>
-  </div>
-  {message&&<p className={'campus-avatar-result '+(status==='error'?'error':status==='success'?'success':'')} role={status==='error'?'alert':'status'}>{message}</p>}
-  {preview&&<div className="campus-avatar-preview-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget&&!saving)setPreview(null)}}>
-   <section className="campus-avatar-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="campus-avatar-preview-title">
-    <button ref={previewClose} type="button" className="campus-avatar-preview-close" aria-label="Fermer l'aperçu" disabled={saving} onClick={()=>setPreview(null)}>×</button>
-    <span className="campus-avatar-preview-overline">APERÇU DE L'AVATAR</span>
-    <AvatarVisual choice={preview} photoUrl={preview==='custom'?photoUrl:null} label={previewLabel} size="preview"/>
-    <h3 id="campus-avatar-preview-title">{previewLabel}</h3>
-    <p>Voici comment ta photo apparaîtra sur CAMPUS.</p>
-    <div className="campus-avatar-preview-actions">
-     {preview!=='custom'&&<button className="campus-avatar-preview-confirm" type="button" disabled={saving||preview===current} onClick={()=>selectAvatar(preview)}>{saving?'Enregistrement…':preview===current?'Déjà sélectionné':'Utiliser cet avatar'}</button>}
-     <button className="campus-avatar-preview-cancel" type="button" disabled={saving} onClick={()=>setPreview(null)}>Fermer</button>
-    </div>
-   </section>
-  </div>}
+ const feedback=message&&<p className={'campus-avatar-result '+(status==='error'?'error':status==='success'?'success':'')} role={status==='error'?'alert':'status'}>{message}</p>;
+ return <section className="campus-avatar-card" aria-label="Photo de profil">
+  <button type="button" className="campus-avatar-edit" onClick={show} aria-label="Changer ma photo de profil"><AvatarVisual choice={current} photoUrl={photoUrl} size="large"/><span><CampusIcon name="camera" size={17}/></span></button>
+  <div><strong>{profile.display_name||'Ma photo de profil'}</strong><button type="button" className="campus-avatar-change" onClick={show}>Changer ma photo</button>{!open&&feedback}</div>
+  <CampusSheet open={open} onClose={()=>setOpen(false)} locked={saving} title="Ma photo de profil"
+   footer={<><button type="button" className="button" disabled={saving||!changed} onClick={()=>selectAvatar(picked)}>{saving?'Enregistrement…':changed?'Utiliser cet avatar':'Choisis un avatar ci-dessus'}</button><button type="button" className="button outline" disabled={saving} onClick={()=>input.current?.click()}><CampusIcon name="upload" size={18}/>Importer ma photo</button></>}>
+   <div className="campus-avatar-stage"><AvatarVisual key={shown} choice={shown} photoUrl={shown==='custom'?photoUrl:null} size="stage"/></div>
+   {feedback}
+   <div className="campus-avatar-grid" role="group" aria-label="Choisir un avatar">
+    {CAMPUS_AVATARS.map(item=><button type="button" key={item.id} aria-label={item.label} aria-pressed={shown===item.id} className={'campus-avatar-item'+(shown===item.id?' selected':'')} disabled={saving} onClick={()=>{setPicked(item.id);setMessage('')}}><AvatarVisual choice={item.id} label={item.label}/>{shown===item.id&&<span className="campus-avatar-check" aria-hidden="true">✓</span>}</button>)}
+   </div>
+   <input ref={input} type="file" accept="image/*" aria-label="Importer une photo personnelle" onChange={uploadCustom} hidden/>
+  </CampusSheet>
  </section>;
 }

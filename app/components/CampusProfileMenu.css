@@ -1,0 +1,20 @@
+button.campus-profile-shortcut{padding:0;cursor:pointer}
+.campus-profile-sheet{width:min(380px,100%)}
+.campus-profile-sheet .campus-sheet-head{position:absolute;right:0;z-index:1}
+.campus-profile-sheet .campus-sheet-body{padding-top:20px}
+.campus-profile-sheet{position:relative}
+.campus-profile-id{display:flex;align-items:center;gap:14px;padding:0 48px 16px 0}
+.campus-profile-pic{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#ece5ff;color:#5935ec}
+.campus-profile-pic .campus-avatar-visual{width:58px;height:58px;box-shadow:none}
+.campus-profile-id>div{min-width:0}
+.campus-profile-id strong{display:block;font:800 19px/1.25 Outfit,Arial,sans-serif;overflow-wrap:anywhere}
+.campus-profile-id div>span{display:block;margin-top:3px;font-size:13px;color:#6f6583;overflow-wrap:anywhere}
+.campus-profile-menu{display:grid;gap:2px;align-items:stretch}
+.campus-profile-menu a,.campus-profile-menu button{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:8px 12px;border:0;border-radius:13px;background:transparent;color:#2b2045;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
+.campus-profile-menu svg{flex:none;color:#5935ec}
+.campus-profile-menu a:hover,.campus-profile-menu button:hover{background:#f5f1ff}
+.campus-profile-menu a:focus-visible,.campus-profile-menu button:focus-visible{outline:3px solid #a78fff;outline-offset:-3px}
+.campus-profile-menu .is-main{margin-bottom:6px;background:#5935ec;color:#ffffff;justify-content:center}
+.campus-sheet .campus-profile-menu a.is-main svg{color:#ffffff}.campus-profile-menu .is-main:hover{background:#4726cf}
+.campus-profile-menu .is-exit{margin-top:6px;border-radius:0;border-top:1px solid #eee9f6;color:#a8323f}
+.campus-profile-menu .is-exit svg{color:#a8323f}

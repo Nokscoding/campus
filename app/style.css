@@ -504,3 +504,15 @@ main,section,article,nav,.hero-copy,.section-heading>div{min-width:0}
 .campus-contact-policy-hint,.campus-contact-policy-warning{margin:5px 0 12px;padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.6}
 .campus-contact-policy-hint{color:#5c5175;background:#f6f4fb;border:1px solid #eae4f4}
 .campus-contact-policy-warning{color:#91412d;background:#fff0e8;border:1px solid #edc3b1;font-weight:700}
+
+/* Confort mobile : iPhone zoome tout seul dès qu'un champ fait moins de 16 px */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,label,select,input{touch-action:manipulation}
+@media(max-width:820px){
+ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select,
+ .campus-filters-grid select,.campus-filters-grid input,.campus-filter-sort select,.hero-search input,.search-form input,.school-signup-fields select,.profile-form select{font-size:16px!important}
+}
+.campus-draft-restored{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px;padding:13px 15px;border-radius:13px;background:#eaf7ef;color:#1f5d3e}
+.campus-draft-restored p{margin:0;font-size:14px;line-height:1.5}
+.campus-draft-restored button{flex:none;min-height:40px;padding:8px 13px;border:1px solid #b5dcc5;border-radius:10px;background:#ffffff;color:#1f5d3e;font-size:13px;font-weight:800;cursor:pointer}
+.campus-edit-photos-title{margin:18px 0 4px;font:800 19px Outfit,Arial,sans-serif}

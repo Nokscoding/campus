@@ -1,0 +1,29 @@
+.campus-order-button{width:100%;min-height:54px;font-size:16px}
+.campus-order-button.is-done{background:#23764f;border-color:#23764f}
+.campus-order-spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#ffffff;animation:campus-order-spin .8s linear infinite}
+.campus-order-sheet{position:relative}
+.campus-order-sheet .campus-sheet-head{position:absolute;right:0;z-index:1}
+.campus-order-sheet .campus-sheet-body{text-align:center;padding-top:8px}
+.campus-order-hero{position:relative;display:grid;place-items:center;width:132px;height:132px;margin:14px auto 22px}
+.campus-order-photo{position:relative;display:grid;place-items:center;width:116px;height:116px;overflow:hidden;border-radius:32px;background:#ece5ff;color:#5935ec;font:900 48px Outfit,Arial,sans-serif;box-shadow:0 12px 30px rgba(61,31,160,.2);animation:campus-order-drop .55s cubic-bezier(.2,1.5,.4,1) both}
+.campus-order-photo img{width:100%;height:100%;object-fit:cover}
+.campus-order-ring{position:absolute;inset:0;border-radius:50%;background:#e6dcff;animation:campus-order-ring .9s .18s ease-out both}
+.campus-order-check{position:absolute;right:-4px;bottom:-4px;width:50px;height:50px;animation:campus-order-badge .45s .38s cubic-bezier(.2,1.7,.4,1) both}
+.campus-order-check circle{fill:#23764f;stroke:#ffffff;stroke-width:4}
+.campus-order-check path{fill:none;stroke:#ffffff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:campus-order-draw .35s .66s ease-out forwards}
+.campus-order-hero>i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px;border-radius:3px;background:var(--c);opacity:0;animation:campus-order-burst .95s calc(.3s + var(--t)) cubic-bezier(.15,.8,.35,1) both}
+.campus-order-title{margin:0;font:800 28px/1.15 Outfit,Arial,sans-serif;letter-spacing:-.035em}
+.campus-order-product{display:grid;gap:3px;margin:8px 0 0;font-size:15px;line-height:1.45;color:#5d5475;overflow-wrap:anywhere}
+.campus-order-product strong{color:#5935ec;font-size:18px}
+.campus-order-ref{display:inline-block;margin:12px 0 0;padding:7px 13px;border-radius:9px;background:#f3eefc;color:#4b2cae;font-size:13px;font-weight:800}
+.campus-order-steps{display:grid;gap:12px;margin:20px 0 0;padding:0;list-style:none;counter-reset:step;text-align:left}
+.campus-order-steps li{position:relative;padding:3px 0 0 40px;min-height:28px;font-size:14px;line-height:1.5;color:#463d5c;counter-increment:step}
+.campus-order-steps li:before{content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#ece5ff;color:#4b2cae;font-weight:800;font-size:13px}
+.campus-order-text{margin:4px 0 0;font-size:15px;line-height:1.6;color:#564d6d;overflow-wrap:anywhere}
+@keyframes campus-order-spin{to{transform:rotate(1turn)}}
+@keyframes campus-order-drop{from{opacity:0;transform:translateY(-46px) rotate(-9deg) scale(.8)}}
+@keyframes campus-order-ring{from{opacity:.95;transform:scale(.5)}to{opacity:0;transform:scale(1.9)}}
+@keyframes campus-order-badge{from{opacity:0;transform:scale(.2)}}
+@keyframes campus-order-draw{to{stroke-dashoffset:0}}
+@keyframes campus-order-burst{0%{opacity:0;transform:rotate(var(--a)) translateY(-20px) scale(.4)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) rotate(140deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.campus-order-hero *,.campus-order-hero>i{animation:none}.campus-order-ring,.campus-order-hero>i{display:none}.campus-order-check path{stroke-dashoffset:0}}

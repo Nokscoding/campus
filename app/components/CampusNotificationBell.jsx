@@ -98,7 +98,7 @@ export default function CampusNotificationBell(){
     <p>{n.body}</p>{['listing_hidden','listing_correction_requested','listing_moderator_message','listing_rejected','listing_admin_edited','listing_revision_rejected','listing_revision_submitted'].includes(n.kind)&&n.listing_id&&<Link className="campus-bell-edit-link" href={'/annonce/'+n.listing_id+'/modifier'} onClick={()=>setOpen(false)}>Modifier mon annonce</Link>}<div className="campus-bell-entry-bottom"><time dateTime={n.created_at}>{niceDate(n.created_at)}</time>{!n.read_at&&<button type="button" onClick={()=>markAsRead(n)}>Marquer comme lue</button>}</div>
    </div>)}</div>}
    <div className="campus-bell-footer">
-    <Link href="/compte?onglet=notifications" onClick={()=>setOpen(false)}>Toutes mes notifications</Link>
+    <Link href="/compte?onglet=notifications" onClick={()=>{setOpen(false);window.dispatchEvent(new CustomEvent('campus:account-tab',{detail:'notifications'}))}}>Toutes mes notifications</Link>
     {unread>0&&<button type="button" onClick={markAll}>Tout marquer comme lu</button>}
     <CampusPushControl compact/>{permission==='default'&&<button type="button" onClick={allowBrowserAlerts}>Alertes de bureau</button>}
    </div>

@@ -16,6 +16,7 @@ const hero='https://res.cloudinary.com/jrgtsxkt/image/upload/v1794863470/campus/
 // Always render pages from the active deployment; do not reuse a stale HTML route cache.
 // Fingerprinted JS/CSS and explicitly cached data keep their normal cache policies.
 export const revalidate=0;
+export const viewport={width:'device-width',initialScale:1,viewportFit:'cover'};
 export const metadata={
  metadataBase:new URL(origin),
  title:{default:'CAMPUS | Acheter et vendre entre étudiants à Lubumbashi',template:'%s | CAMPUS'},

@@ -1,4 +1,5 @@
 'use client';
+import {safeUUID} from '../lib/listing-photos';
 import {Suspense,useEffect} from 'react';
 import {usePathname,useSearchParams} from 'next/navigation';
 import {createClient} from '@supabase/supabase-js';
@@ -20,9 +21,9 @@ function track(type='page_view'){
  try{
   if(localStorage.getItem(OPTOUT)==='1')return;
   let visitor=localStorage.getItem(VISITOR);
-  if(!visitor){visitor=crypto.randomUUID();localStorage.setItem(VISITOR,visitor)}
+  if(!visitor){visitor=safeUUID();localStorage.setItem(VISITOR,visitor)}
   let session=sessionStorage.getItem(SESSION);
-  if(!session){session=crypto.randomUUID();sessionStorage.setItem(SESSION,session)}
+  if(!session){session=safeUUID();sessionStorage.setItem(SESSION,session)}
   const params=new URLSearchParams(location.search);
   const ref=referrerHost();
   let attribution={};

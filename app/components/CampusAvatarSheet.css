@@ -1,0 +1,14 @@
+.campus-avatar-card{display:flex;align-items:center;gap:18px;padding:22px 25px 4px}
+.campus-avatar-card>div{min-width:0}
+.campus-avatar-card strong{display:block;font:800 20px/1.25 Outfit,Arial,sans-serif;overflow-wrap:anywhere}
+.campus-avatar-edit{position:relative;flex:none;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+.campus-avatar-edit .campus-avatar-visual{width:84px;height:84px}
+.campus-avatar-edit>span:last-child{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #ffffff;background:#5935ec;color:#ffffff}
+.campus-avatar-change{min-height:40px;margin-top:4px;padding:0;border:0;background:transparent;color:#5030c4;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.campus-avatar-stage{display:grid;place-items:center;padding:4px 0 16px}
+.campus-avatar-stage .campus-avatar-visual{width:min(150px,26vh);height:auto;aspect-ratio:1;box-shadow:0 0 0 5px #ece5ff;animation:campus-avatar-pick .3s cubic-bezier(.2,1.4,.4,1)}
+.campus-sheet .campus-avatar-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:none;justify-items:center}
+.campus-sheet .campus-avatar-result{margin:0 0 14px;text-align:center;font-size:14px}
+@keyframes campus-avatar-pick{from{transform:scale(.85);opacity:.4}}
+@media(max-width:640px){.campus-avatar-card{padding:18px 18px 2px}}
+@media(prefers-reduced-motion:reduce){.campus-avatar-stage .campus-avatar-visual{animation:none}}

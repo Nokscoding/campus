@@ -42,6 +42,8 @@ export default function CampusSupportDock(){
   };
  },[pathname]);
 
+ // Sur les formulaires, les boutons flottants recouvraient « Enregistrer » et « Envoyer ».
+ if(/^\/(compte|vendre|annonce)(\/|$)/.test(pathname||''))return null;
  // L'élément reste monté pour que sa sortie soit animée.
  return <div
   className={`campus-support-dock${footerVisible?' campus-support-dock--hidden':''}`}

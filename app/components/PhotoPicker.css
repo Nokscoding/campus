@@ -1,0 +1,27 @@
+/* Ajout de photos : vignettes immédiates, deux sources, erreurs visibles */
+.campus-photo-picker{margin:8px 0 24px}
+.campus-photo-count{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;font-size:13px}
+.campus-photo-count strong{font-weight:800;color:#2b2045}
+.campus-photo-count span{color:#6f6583}
+.campus-photo-tiles{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.campus-photo-tile{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#efe9fb;animation:campus-photo-in .28s cubic-bezier(.2,.9,.3,1.2)}
+.campus-photo-tile img{display:block;width:100%;height:100%;object-fit:cover}
+.campus-photo-remove{position:absolute;top:5px;right:5px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(25,16,48,.78);color:#ffffff;font-size:22px;line-height:1;cursor:pointer}
+.campus-photo-main,.campus-photo-first{position:absolute;left:5px;right:5px;bottom:5px;padding:6px 4px;border:0;border-radius:9px;text-align:center;font-size:11px;font-weight:800;line-height:1.2}
+.campus-photo-main{background:#5935ec;color:#ffffff}
+.campus-photo-first{background:#ffffff;color:#3b2674;cursor:pointer}
+.campus-photo-tile.is-loading{display:grid;place-items:center}
+.campus-photo-tile.is-loading i{width:26px;height:26px;border-radius:50%;border:3px solid #cbbcf4;border-top-color:#5935ec;animation:campus-photo-spin .8s linear infinite}
+.campus-photo-sources{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.campus-photo-source{position:relative;min-height:58px;border:1.5px dashed #b5a3e6;border-radius:14px;background:#f8f5ff;color:#5030c4}
+.campus-photo-source>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 8px;font-size:14px;font-weight:750;text-align:center;line-height:1.2;pointer-events:none}
+.campus-photo-source svg{flex:none}
+.campus-photo-picker .campus-photo-source input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:.01;cursor:pointer}
+.campus-photo-source:focus-within{outline:3px solid #a78fff;outline-offset:2px}
+.campus-photo-source.is-off{opacity:.5}
+.campus-photo-problems{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid #f0c4bb;background:#fff3f0;color:#8f3323;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.campus-photo-problems p{margin:0}.campus-photo-problems p+p{margin-top:8px}
+.campus-photo-notice{margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid #ecd3a8;background:#fff8ea;color:#6d4a17;font-size:13px;line-height:1.55}
+@keyframes campus-photo-in{from{opacity:0;transform:scale(.86)}}
+@keyframes campus-photo-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.campus-photo-tile{animation:none}}
