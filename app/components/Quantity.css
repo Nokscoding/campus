@@ -1,0 +1,15 @@
+.campus-quantity{display:inline-flex;align-items:center;border:1px solid #ddd5ec;border-radius:13px;background:#ffffff;overflow:hidden}
+.campus-quantity button{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;background:#f5f1ff;color:#4b2cae;font-size:23px;line-height:1;cursor:pointer}
+.campus-quantity button:disabled{opacity:.4;cursor:default}
+.campus-quantity input,.sell-form .campus-quantity input{width:54px;height:46px;margin:0;padding:0;border:0;border-radius:0;background:transparent;text-align:center;font-size:17px;font-weight:800;outline:0}
+.campus-quantity:focus-within{outline:3px solid #a78fff;outline-offset:2px}
+.campus-stock-left{display:inline-block;margin-top:6px;padding:4px 9px;border-radius:8px;background:#e8f6ee;color:#1f6b45;font-size:12.5px;font-weight:750}
+.campus-stock-editor{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.campus-stock-editor>span{width:100%;font-size:14px;font-weight:700;color:#3c3159}
+.campus-stock-editor>button{min-height:46px;padding:9px 16px;border:0;border-radius:13px;background:#5935ec;color:#ffffff;font-size:14px;font-weight:800;cursor:pointer}
+.campus-stock-editor>button:disabled{opacity:.45;cursor:default}
+.campus-stock-editor>p{width:100%;margin:0!important;font-size:13.5px!important;line-height:1.45;color:#1f6b45!important}
+.campus-stock-editor>p.is-error{color:#97342a!important}
+.campus-buy-quantity{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 14px;font-size:15px;font-weight:700}
+.campus-sell-stock{margin:16px 0 4px}
+.campus-sell-stock p{margin:8px 0 0;font-size:13px;line-height:1.5;color:#655c78}

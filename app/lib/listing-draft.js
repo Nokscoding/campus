@@ -37,7 +37,7 @@ export async function saveListingDraft(data){
   version:1,savedAt:Date.now(),
   title:data.title,description:data.description,category:data.category,
   categoryProposal:data.categoryProposal,hasIssue:data.hasIssue,issueDetails:data.issueDetails,
-  condition:data.condition,price:data.price,currency:data.currency,photos
+  condition:data.condition,price:data.price,stock:data.stock,currency:data.currency,photos
  },KEY));
 }
 export async function loadListingDraft(){

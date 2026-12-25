@@ -7,6 +7,7 @@ import CampusSheet from './CampusSheet';
 import {unsubscribeFromCampusPush} from './CampusPushControl';
 import {CampusIcon} from './CampusIcon';
 import {CartShortcut} from './CampusShelf';
+import {forgetAccountShelf} from '../lib/shelf';
 import './CampusProfileMenu.css';
 
 const FIELDS='display_name,university,avatar_choice,avatar_path,avatar_updated_at';
@@ -42,7 +43,7 @@ export default function CampusProfileShortcut(){
  function go(tab){setOpen(false);window.dispatchEvent(new CustomEvent('campus:account-tab',{detail:tab}))}
  async function logout(){
   setLeaving(true);
-  try{await unsubscribeFromCampusPush(sb);await sb.auth.signOut()}catch{}
+  try{await unsubscribeFromCampusPush(sb);await sb.auth.signOut();forgetAccountShelf()}catch{}
   window.location.assign('/');
  }
  if(!userId)return <><CartShortcut/><Link href="/compte" className="campus-profile-shortcut" aria-label="Se connecter ou créer un compte CAMPUS" title="Connexion / inscription">{picture}</Link></>;

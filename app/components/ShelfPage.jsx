@@ -18,7 +18,7 @@ export function useFreshShelf(name){
  },[sb,ids]); // eslint-disable-line react-hooks/exhaustive-deps
  useEffect(()=>{reload()},[reload]);
  const known=new Map((fresh||[]).map(x=>[x.id,x]));
- return {sb,items:saved.map(x=>known.get(x.id)||{...x,available:null}),checking:fresh===null&&saved.length>0&&!error,error,reload};
+ return {sb,items:saved.map(x=>{const now=known.get(x.id);return now?{...now,quantity:Math.min(x.quantity||1,Math.max(1,Math.min(20,now.stock||1)))}:{...x,available:null}}),checking:fresh===null&&saved.length>0&&!error,error,reload};
 }
 export default function ShelfPage({title,children}){
  return <><header className="site-header"><Link href="/" className="brand"><img className="brand-image" src="/brand/campus-clair.webp" width="40" height="40" alt=""/><span>CAMPUS</span></Link><nav><Link href="/" className="nav-explore">Explorer</Link><CampusProfileShortcut/><CampusNotificationBell/></nav></header>

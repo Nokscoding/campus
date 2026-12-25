@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
+import './Quantity.css';
 import {CartButton,FavoriteButton} from './CampusShelf';
 import {UNIVERSITIES,universityName} from '../lib/campus-schools';
 
@@ -131,7 +132,7 @@ export default function CampusFeed({initialListings=[],search='',category='',var
     </div>
     <h3><Link href={'/produit/'+p.id}>{p.title}</Link></h3>
     <div className="campus-price-row"><strong>{Number(p.price).toLocaleString('fr-FR')} {p.currency}</strong><CartButton product={{...p,image:p.images?.[0]||null}}/></div>
-    <p>État déclaré : {p.condition}</p>{p.has_issue&&<span className="campus-defect-card-tag">Défaut déclaré par le vendeur</span>}
+    {p.stock>1&&<span className="campus-stock-left">{p.stock} disponibles</span>}<p>État déclaré : {p.condition}</p>{p.has_issue&&<span className="campus-defect-card-tag">Défaut déclaré par le vendeur</span>}
    </div></article>)}</div>
   :<div className="empty-listings"><div className="empty-icon"><svg width="82" height="82" viewBox="0 0 82 82" fill="none" aria-hidden="true"><rect x="11" y="24" width="60" height="45" rx="9" fill="#ded4ff"/><path d="M11 36h60M25 24l8-12h16l8 12" stroke="#5935ec" strokeWidth="4" strokeLinecap="round"/><path d="M35 49h12m-6-6v12" stroke="#5935ec" strokeWidth="4" strokeLinecap="round"/></svg></div>
    <h3>{activeCount||search||category?"Aucune annonce avec ces critères":"Les premiers bons plans arrivent !"}</h3><p>{activeCount||search||category?"Essaie de modifier les filtres ou affiche toutes les annonces.":"La communauté CAMPUS démarre. Sois parmi les premiers à proposer un produit."}</p>

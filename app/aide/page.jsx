@@ -15,6 +15,7 @@ const QUESTIONS=[
  ['Comment annuler ma demande ?','Va dans Mon compte, puis Achats, et touche « Annuler la demande ». C’est possible tant que CAMPUS n’a pas envoyé les frais. Ensuite, tu peux refuser les frais ou écrire à un agent.'],
  ['Pourquoi mon annonce n’est pas encore visible ?','L’équipe vérifie les photos et la description avant chaque publication. Tu reçois une notification dès que la décision est prise.'],
  ['Combien coûte une vente ?','Publier est gratuit. La commission habituelle est de 10 % sur une vente aboutie, sauf offre en cours.'],
+ ['J’ai plusieurs exemplaires, comment faire ?','Indique la quantité en publiant ton annonce. Elle reste en ligne jusqu’au dernier exemplaire. Tu peux changer ton stock à tout moment dans Mon compte, puis Annonces.'],
  ['Mes photos ne s’ajoutent pas, que faire ?','Lis le message affiché sous les photos : il dit laquelle bloque et pourquoi. Si la galerie ne s’ouvre pas, ouvre CAMPUS dans Chrome au lieu de TikTok, Instagram ou WhatsApp.']
 ];
 export default function Help(){
