@@ -55,8 +55,27 @@ async function decodeWithBitmap(blob){
  return {source:bitmap,width:bitmap.width,height:bitmap.height,release:()=>bitmap.close?.()};
 }
 export async function decodePhoto(blob){
- try{return await decodeWithImage(blob)}catch{return decodeWithBitmap(blob)}
+ try{return await decodeWithImage(blob)}catch{
+  if(await isHeic(blob))return decodeHeic(blob);
+  return decodeWithBitmap(blob);
+ }
 }
+/* Samsung « Photos haute efficacité » : Chrome et Samsung Internet n'ouvrent pas le HEIC, on le décode nous-mêmes. */
+async function decodeHeic(blob){
+ if(typeof Worker==='undefined')throw Error('illisible');
+ const buffer=await blob.arrayBuffer(),worker=new Worker('/vendor/heic-worker.js');
+ try{
+  const result=await withTimeout(new Promise((resolve,reject)=>{
+   worker.onmessage=e=>e.data?.error?reject(Error(e.data.error)):resolve(e.data);
+   worker.onerror=()=>reject(Error('illisible'));
+   worker.postMessage({buffer,maxSide:1600},[buffer]);
+  }),90000,'lecture trop longue');
+  const canvas=document.createElement('canvas');canvas.width=result.width;canvas.height=result.height;
+  canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(result.data),result.width,result.height),0,0);
+  return {source:canvas,width:result.width,height:result.height,release:()=>{canvas.width=canvas.height=1}};
+ }finally{worker.terminate()}
+}
+async function isHeic(blob){return sniffType(await blob.slice(0,32).arrayBuffer(),blob)==='image/heic'}
 async function toJpeg(decoded,maxSide,quality){
  const scale=Math.min(1,maxSide/Math.max(decoded.width,decoded.height));
  const canvas=document.createElement('canvas');
@@ -87,7 +106,7 @@ export async function preparePhoto(file,{maxSide=1280}={}){
  buffer=null;
  let decoded;
  try{decoded=await decodePhoto(source)}catch{
-  if(type==='image/heic')throw Error('format HEIC non lu par ce navigateur. Fais une capture d’écran de la photo et ajoute la capture, ou reprends-la avec le bouton « Appareil photo »');
+  if(type==='image/heic')throw Error('cette photo HEIC n’a pas pu être convertie. Vérifie ta connexion et réessaie, ou ajoute une capture d’écran de la photo');
   throw Error('la photo est illisible ou abîmée. Essaie une autre photo ou une capture d’écran');
  }
  let blob=null;
@@ -104,6 +123,7 @@ export async function preparePhoto(file,{maxSide=1280}={}){
 }
 
 const alreadyThere=error=>String(error?.statusCode||error?.status||'')==='409'||/already exists|duplicate/i.test(error?.message||'');
+export {EXTENSIONS as PHOTO_EXTENSIONS,uploadOne as uploadWithRetry};
 const permanent=error=>/row-level security|not authorized|unauthorized|mime|exceeded the maximum|payload too large|jwt/i.test(error?.message||'');
 async function uploadOne(bucket,path,file){
  let last;

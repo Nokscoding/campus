@@ -24,7 +24,7 @@ export default function Contact(){
  }
  return <><header className="site-header"><Link href="/" className="brand"><img className="brand-image" src="/brand/campus-clair.webp" width="40" height="40" alt=""/><span>CAMPUS</span></Link><nav><Link href="/" className="nav-explore">Accueil</Link><CampusProfileShortcut/><CampusNotificationBell/></nav></header>
  <main className="campus-contact-page">
-  <div className="campus-contact-hero"><span className="overline">ASSISTANCE CAMPUS</span><h1>Besoin d’aide ?</h1><p>Pour tes annonces, commandes ou livraisons sur le campus, notre équipe est disponible via WhatsApp ou e-mail.</p></div>
+  <div className="campus-contact-hero"><span className="overline">ASSISTANCE CAMPUS</span><h1>Besoin d’aide ?</h1><p>Pour tes annonces, commandes ou livraisons sur le campus, notre équipe est disponible dans CAMPUS, sur WhatsApp ou par e-mail.</p><Link href="/aide?chat=1" className="button">Discuter avec un agent</Link></div>
   <div className="campus-contact-methods">
    <a className="campus-contact-method" href={'https://wa.me/243986410520?text='+encodeURIComponent('Bonjour CAMPUS, j’ai besoin d’aide.')} target="_blank" rel="noopener noreferrer"><span className="campus-contact-method-icon">WA</span><div><strong>Nous écrire sur WhatsApp</strong><span>+243 986 410 520</span><small>Questions, commandes et assistance</small></div><b>↗</b></a>
    <a className="campus-contact-method" href={'mailto:'+email+'?subject='+encodeURIComponent('Assistance CAMPUS')}><span className="campus-contact-method-icon">✉</span><div><strong>Envoyer un e-mail</strong><span>{email}</span><small>Assistance et signalements</small></div><b>↗</b></a>

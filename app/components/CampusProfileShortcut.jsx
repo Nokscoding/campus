@@ -52,7 +52,7 @@ export default function CampusProfileShortcut(){
    <nav className="campus-profile-menu" aria-label="Mon compte">
     <Link href="/vendre" className="is-main" onClick={()=>setOpen(false)}><CampusIcon name="plus"/>Vendre un produit</Link>
     {ENTRIES.map(([id,label,icon])=><Link key={id} href={'/compte?onglet='+id} onClick={()=>go(id)}><CampusIcon name={icon}/>{label}</Link>)}
-    <Link href="/contact" onClick={()=>setOpen(false)}><CampusIcon name="help"/>Aide et contact</Link>
+    <Link href="/aide" onClick={()=>setOpen(false)}><CampusIcon name="help"/>Centre d’aide</Link>
     <button type="button" className="is-exit" disabled={leaving} onClick={logout}><CampusIcon name="exit"/>{leaving?'Déconnexion…':'Se déconnecter'}</button>
    </nav>
   </CampusSheet>

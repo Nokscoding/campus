@@ -516,3 +516,4 @@ a,button,summary,label,select,input{touch-action:manipulation}
 .campus-draft-restored p{margin:0;font-size:14px;line-height:1.5}
 .campus-draft-restored button{flex:none;min-height:40px;padding:8px 13px;border:1px solid #b5dcc5;border-radius:10px;background:#ffffff;color:#1f5d3e;font-size:13px;font-weight:800;cursor:pointer}
 .campus-edit-photos-title{margin:18px 0 4px;font:800 19px Outfit,Arial,sans-serif}
+.campus-bell-support{display:block;min-height:40px;margin:0 0 6px;padding:0;border:0;background:transparent;color:#5030c4;font-size:13px;font-weight:800;text-decoration:underline;cursor:pointer}

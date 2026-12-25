@@ -3,7 +3,7 @@ import './campus-theme.generated.css';
 import './campus-theme.css';
 import CampusThemeToggle from './components/CampusThemeToggle';
 import './components/CampusStartupLoader.css';
-import CampusSupportDock from './components/CampusSupportDock';
+import SupportWidget from './components/SupportWidget';
 import CampusStartupLoader from './components/CampusStartupLoader';
 import CampusVisitTracker from './components/CampusVisitTracker';
 import CampusRewardsBanner from './components/CampusRewardsBanner';
@@ -30,4 +30,4 @@ export const metadata={
  openGraph:{type:'website',locale:'fr_CD',url:origin,siteName:'CAMPUS',title:'CAMPUS — Achète malin, vends tranquille.',description:'La marketplace des étudiants à Lubumbashi, avec inspection et livraison sur le campus organisées par CAMPUS.',images:[{url:hero,width:1536,height:1024,alt:'Étudiants CAMPUS et livraison sécurisée'}]},
  twitter:{card:'summary_large_image',images:[hero]}
 };
-export default function RootLayout({children}){return <html lang="fr" data-campus-theme="light" style={{colorScheme:"light"}} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:"(()=>{try{let t=localStorage.getItem('campus-theme-v2');if(t!=='dark'&&t!=='light')t='light';document.documentElement.dataset.campusTheme=t;document.documentElement.style.colorScheme=t}catch{}})();"}}/></head><body><CampusThemeToggle/><CampusStartupLoader/><CampusVisitTracker/><CampusRewardsBanner/>{children}<CampusCorrectionAlert/><CookieNotice/><CampusSupportDock/></body></html>}
+export default function RootLayout({children}){return <html lang="fr" data-campus-theme="light" style={{colorScheme:"light"}} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:"(()=>{try{let t=localStorage.getItem('campus-theme-v2');if(t!=='dark'&&t!=='light')t='light';document.documentElement.dataset.campusTheme=t;document.documentElement.style.colorScheme=t}catch{}})();"}}/></head><body><CampusThemeToggle/><CampusStartupLoader/><CampusVisitTracker/><CampusRewardsBanner/>{children}<CampusCorrectionAlert/><CookieNotice/><SupportWidget/></body></html>}

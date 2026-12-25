@@ -25,8 +25,8 @@ export async function POST(req){
  const results=await Promise.allSettled(data.subscriptions.map(async s=>{
   if(!s||!origins.has(s.origin)||!safeEndpoint(s.endpoint)||!s.keys?.auth||!s.keys?.p256dh)return false;
   const admin=s.origin==='https://admin.campus-rdc.com';
-  const path=admin?(data.kind==='listing_review_requested'?'/?tab=listings':data.kind==='bug_reported'?'/?tab=bugs':'/?tab=orders'):
-   String(data.kind||'').startsWith('listing_')?'/compte?onglet=notifications':'/compte?onglet=notifications';
+  const path=admin?(['listing_review_requested','listing_revision_review_requested'].includes(data.kind)?'/?tab=review':data.kind==='support_message'?'/?tab=support':data.kind==='bug_reported'?'/?tab=bugs':'/?tab=orders'):
+   data.kind==='support_reply'?'/aide?chat=1':String(data.kind||'').startsWith('order_')?'/compte?onglet=achats':'/compte?onglet=notifications';
   const payload=JSON.stringify({id:data.id,title:'CAMPUS · '+data.title,body:data.body||'',url:path});
   await webpush.sendNotification({endpoint:s.endpoint,keys:s.keys},payload,{TTL:3600});
   return true;
