@@ -76,7 +76,7 @@ export default function SupportWidget(){
  },[sb]);
  if(!mounted)return null;
  const unread=thread?.student_unread||0,online=Boolean(status?.online),face=agent||status?.agents?.[0]||null;
- const hidden=/^\/(vendre|annonce|aide|concours)(\/|$)/.test(pathname)||(/^\/compte/.test(pathname)&&!unread);
+ const hidden=/^\/(vendre|annonce|aide|concours|panier)(\/|$)/.test(pathname)||(/^\/compte/.test(pathname)&&!unread);
  return createPortal(<>
   {!open&&!hidden&&<button type="button" className={'support-launch'+(atFooter?' is-away':'')} tabIndex={atFooter?-1:0} onClick={()=>setOpen(true)} aria-label={'Aide'+(unread?', '+unread+' nouveau message':'')}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.38-4.12-1.04L3 20l1.08-4.2a8.5 8.5 0 1 1 15.92-4.3z"/></svg>Aide{unread>0&&<b>{unread>9?'9+':unread}</b>}</button>}
   {open&&<section ref={panel} className="support-window" role="dialog" aria-label="Discussion avec CAMPUS">

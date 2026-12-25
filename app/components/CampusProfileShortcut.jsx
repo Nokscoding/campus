@@ -6,6 +6,7 @@ import {AvatarVisual,avatarUrl} from './CampusAvatarPicker';
 import CampusSheet from './CampusSheet';
 import {unsubscribeFromCampusPush} from './CampusPushControl';
 import {CampusIcon} from './CampusIcon';
+import {CartShortcut} from './CampusShelf';
 import './CampusProfileMenu.css';
 
 const FIELDS='display_name,university,avatar_choice,avatar_path,avatar_updated_at';
@@ -44,13 +45,15 @@ export default function CampusProfileShortcut(){
   try{await unsubscribeFromCampusPush(sb);await sb.auth.signOut()}catch{}
   window.location.assign('/');
  }
- if(!userId)return <Link href="/compte" className="campus-profile-shortcut" aria-label="Se connecter ou créer un compte CAMPUS" title="Connexion / inscription">{picture}</Link>;
+ if(!userId)return <><CartShortcut/><Link href="/compte" className="campus-profile-shortcut" aria-label="Se connecter ou créer un compte CAMPUS" title="Connexion / inscription">{picture}</Link></>;
  return <>
+  <CartShortcut/>
   <button type="button" className="campus-profile-shortcut is-connected" aria-label="Ouvrir mon menu CAMPUS" aria-haspopup="dialog" aria-expanded={open} title="Mon compte" onClick={()=>setOpen(true)}>{picture}</button>
   <CampusSheet open={open} onClose={()=>setOpen(false)} label="Mon compte CAMPUS" className="campus-profile-sheet">
    <div className="campus-profile-id"><span className="campus-profile-pic">{picture}</span><div><strong>{profile?.display_name||'Mon compte'}</strong><span>{profile?.university||user.email}</span></div></div>
    <nav className="campus-profile-menu" aria-label="Mon compte">
     <Link href="/vendre" className="is-main" onClick={()=>setOpen(false)}><CampusIcon name="plus"/>Vendre un produit</Link>
+    <div className="campus-profile-pair"><Link href="/favoris" onClick={()=>setOpen(false)}><CampusIcon name="heart"/>Favoris</Link><Link href="/panier" onClick={()=>setOpen(false)}><CampusIcon name="cart"/>Panier</Link></div>
     {ENTRIES.map(([id,label,icon])=><Link key={id} href={'/compte?onglet='+id} onClick={()=>go(id)}><CampusIcon name={icon}/>{label}</Link>)}
     <Link href="/aide" onClick={()=>setOpen(false)}><CampusIcon name="help"/>Centre d’aide</Link>
     <button type="button" className="is-exit" disabled={leaving} onClick={logout}><CampusIcon name="exit"/>{leaving?'Déconnexion…':'Se déconnecter'}</button>

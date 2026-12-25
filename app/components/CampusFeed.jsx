@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
+import {CartButton,FavoriteButton} from './CampusShelf';
 import {UNIVERSITIES,universityName} from '../lib/campus-schools';
 
 const DEFAULT_FILTERS={university:'',category:'',currency:'',minPrice:'',maxPrice:'',sort:'shuffle'};
@@ -120,6 +121,7 @@ export default function CampusFeed({initialListings=[],search='',category='',var
 
   {loading&&page===0&&!items.length?<div className="campus-feed-loading" role="status">Recherche des annonces en cours…</div>
    :items.length?<div className="product-grid">{items.map(p=><article className="product-card" key={p.id}>
+   <FavoriteButton product={{...p,image:p.images?.[0]||null}}/>
    <Link href={'/produit/'+p.id} className="product-photo">{p.images?.[0]?<img src={p.images[0]} alt={p.title} loading="lazy"/>:<div className="product-placeholder">CAMPUS</div>}</Link>
    <div className="product-info">
     {preference&&p.same_university&&<span className="student-match-label">De ton université</span>}
@@ -128,7 +130,7 @@ export default function CampusFeed({initialListings=[],search='',category='',var
      <span className="product-category">{p.category}</span>
     </div>
     <h3><Link href={'/produit/'+p.id}>{p.title}</Link></h3>
-    <strong>{Number(p.price).toLocaleString('fr-FR')} {p.currency}</strong>
+    <div className="campus-price-row"><strong>{Number(p.price).toLocaleString('fr-FR')} {p.currency}</strong><CartButton product={{...p,image:p.images?.[0]||null}}/></div>
     <p>État déclaré : {p.condition}</p>{p.has_issue&&<span className="campus-defect-card-tag">Défaut déclaré par le vendeur</span>}
    </div></article>)}</div>
   :<div className="empty-listings"><div className="empty-icon"><svg width="82" height="82" viewBox="0 0 82 82" fill="none" aria-hidden="true"><rect x="11" y="24" width="60" height="45" rx="9" fill="#ded4ff"/><path d="M11 36h60M25 24l8-12h16l8 12" stroke="#5935ec" strokeWidth="4" strokeLinecap="round"/><path d="M35 49h12m-6-6v12" stroke="#5935ec" strokeWidth="4" strokeLinecap="round"/></svg></div>

@@ -1,5 +1,8 @@
 const PATHS={
  user:<><circle cx="12" cy="8" r="4"/><path d="M4.5 20v-1.6a7.5 7.5 0 0 1 15 0V20"/></>,
+ heart:<path d="M12 20.5C7 17 3 13.4 3 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 9 2.2c0 4.2-4 7.8-9 11.3Z"/>,
+ cart:<><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12h11l2.4-8.5H6"/></>,
+ check:<path d="m5 12.5 4.5 4.5L19 7"/>,
  bag:<><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></>,
  cash:<><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></>,
  tag:<><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.3"/></>,

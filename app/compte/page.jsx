@@ -25,7 +25,7 @@ function productReturnPath(){
 }
 function authReturnTarget(){
  const explicit=new URLSearchParams(window.location.search).get('retour');
- if(explicit==='concours'||explicit==='vendre'||explicit==='aide')return explicit;
+ if(explicit==='concours'||explicit==='vendre'||explicit==='aide'||explicit==='panier')return explicit;
  if(explicit==='produit')return productReturnPath()?'produit':null;
  try{if(sessionStorage.getItem('campus_return_to_listing')==='1')return 'vendre';if(sessionStorage.getItem('campus_return_to_rewards')==='1')return 'concours'}catch{}
  return null;
@@ -93,7 +93,7 @@ export default function Account(){
   })();
   return()=>{active=false};
  },[resumeListing,loading,user?.id,mode,sb]);
- useEffect(()=>{if(!sb||!user||loading||resumeListing||mode==='recovery')return;const target=authReturnTarget();if(target==='aide'){returnToHelp();return}if(target!=='concours'&&target!=='produit')return;let active=true;sb.from('campus_profiles').select('display_name,phone,university').eq('user_id',user.id).maybeSingle().then(({data,error})=>{if(active&&!error&&completeCampusProfile(data)){target==='produit'?returnToProduct():returnToRewards()}else if(active){setActive('profil')}});return()=>{active=false}},[sb,user?.id,loading,resumeListing,mode,profile.display_name,profile.phone,profile.university]);
+ useEffect(()=>{if(!sb||!user||loading||resumeListing||mode==='recovery')return;const target=authReturnTarget();if(target==='aide'){returnToHelp();return}if(!['concours','produit','panier'].includes(target))return;let active=true;sb.from('campus_profiles').select('display_name,phone,university').eq('user_id',user.id).maybeSingle().then(({data,error})=>{if(active&&!error&&completeCampusProfile(data)){target==='panier'?window.location.replace('/panier'):target==='produit'?returnToProduct():returnToRewards()}else if(active){setActive('profil')}});return()=>{active=false}},[sb,user?.id,loading,resumeListing,mode,profile.display_name,profile.phone,profile.university]);
  useEffect(()=>{if(!sb||!user)return;const interval=setInterval(async()=>{const {data,error}=await sb.from('campus_notifications').select('id,kind,title,body,read_at,listing_id,created_at').order('created_at',{ascending:false}).limit(50);if(!error)setNotifications(data||[])},25000);return()=>clearInterval(interval)},[sb,user?.id]);
  function openTab(id){
   setActive(id);setNotice('');
