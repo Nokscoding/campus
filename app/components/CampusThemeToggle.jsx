@@ -17,7 +17,7 @@ function apply(theme){
  document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(link=>{link.href='/brand/campus-'+name+'-180.png'});
  let meta=document.querySelector('meta[name="theme-color"]');
  if(!meta){meta=document.createElement('meta');meta.name='theme-color';document.head.appendChild(meta)}
- meta.content=theme==='dark'?'#101014':'#ffffff';
+ meta.content=theme==='dark'?'#0e0b16':'#ffffff';
 }
 export default function CampusThemeToggle({erp=false}){
  const pathname=usePathname();

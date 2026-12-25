@@ -10,40 +10,63 @@ const app=path.join(root,'app');
 const darkSelector='html[data-campus-theme="dark"]';
 const sizes=[16,32,48,64,180,192,512];
 function rgb(hex){let h=hex.slice(1);if(h.length===3)h=h.split('').map(x=>x+x).join('');if(h.length!==6)return null;return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))}
-function mapped(hex,kind){
+/* Violet dark palette. Each level is lighter than the one below it, and every edge
+   stays visible: page < card < raised, with form fields sunk into the card. */
+const DARK={page:'#0e0b16',card:'#231d33',raised:'#352d4d',active:'#4a3b7d',field:'#130f1e',deep:'#2c1f58',
+ line:'#544974',strong:'#7a6ca6',text:'#f4f1fb',muted:'#b9b1ca',violet:'#c3b0ff',button:'#6d45d6',
+ warm:'#40301f',warmControl:'#5a4227',warmLine:'#8d6a3d',red:'#48232f',redLine:'#9a5162',green:'#1b4031',greenLine:'#3f8264'};
+const last=s=>s.trim().split(/[\s>+~]+/).pop()||'';
+function role(selector){
+ const l=last(selector.replace(/::?(?:hover|focus|focus-visible|focus-within|disabled|placeholder|before|after)\b/g,''));
+ if(/(?:^|[^\w-])(?:input|textarea|select)(?![\w-])/.test(l)&&!/checkbox|radio|file/.test(l))return 'field';
+ if(/\.(?:active|selected|is-active|is-selected|[\w-]+-active)(?![\w-])|\[aria-(?:selected|pressed|current)/.test(l))return 'active';
+ if(/^(?:button|summary)(?![\w-])|\.[\w-]*(?:btn|button|outline|toggle|trigger|close|dismiss|attach)(?![\w-])/.test(l))return 'control';
+ return 'block';
+}
+function mapped(hex,kind,as){
  const a=rgb(hex);if(!a)return hex;
  const [r,g,b]=a,lo=Math.min(...a),hi=Math.max(...a),y=.2126*r+.7152*g+.0722*b;
- const violet=b>g+12&&r>g-30;
+ const violet=b>g+12&&r>g-30,warm=r>g+4&&g>b+8,red=r>g+9&&r>b+7,green=g>r+7&&g>b+3;
  if(kind==='bg'){
   if(lo>=180||y>=215){
-   if(r>g+13&&g>b+12)return '#302720';
-   if(r>g+9&&r>b+7)return '#322326';
-   if(g>r+10&&g>b+3)return '#203028';
-   if(lo>=244)return '#19191d';
-   return '#242429';
+   if(warm&&r-b>12)return as==='control'?DARK.warmControl:DARK.warm;
+   if(red)return DARK.red;
+   if(green)return DARK.green;
+   if(as==='field')return DARK.field;
+   if(as==='active')return DARK.active;
+   if(as==='control')return DARK.raised;
+   return lo>=244?DARK.card:DARK.raised;
   }
-  if(violet&&hi<115)return '#211f26';
+  if(violet&&hi<115)return DARK.deep;
   return hex;
  }
  if(kind==='border'){
-  if(y>145)return '#34343b';
-  if(violet&&hi<115)return '#34313d';
+  if(y>145){
+   if(warm&&r-b>30)return DARK.warmLine;
+   if(red&&!violet)return DARK.redLine;
+   if(green)return DARK.greenLine;
+   return as==='field'||as==='control'?DARK.strong:DARK.line;
+  }
+  if(violet&&hi<115)return DARK.line;
   return hex;
  }
  if(y>=178)return hex;
- if(r>g+22&&r>b+15)return '#f0a2a8';
- if(r>g&&g>b+18)return '#e8bd8d';
- if(g>r+20&&g>b+8)return '#89d4ad';
- if(violet&&hi-lo>42)return '#b9a5f7';
- if(y<70)return '#f0f0f3';
- return '#b7b7c0';
+ if(r>g+22&&r>b+15)return '#ffacb4';
+ if(r>g&&g>b+18)return '#f0c795';
+ if(g>r+20&&g>b+8)return '#8fdfb6';
+ if(violet&&hi-lo>42)return as==='active'?'#efe9ff':DARK.violet;
+ if(y<70)return DARK.text;
+ return DARK.muted;
 }
-function transform(prop,value){
+// Every paint rule is copied, even when its value stays the same. Otherwise "no border",
+// "transparent" or a violet button would lose to a more general dark rule.
+const painted=/^(?:color|background(?:-.+)?|border(?:-(?:top|right|bottom|left))?(?:-(?:color|width|style))?|outline(?:-color)?)$/;
+function transform(prop,value,as){
  if(prop.startsWith('--')||/url\(/i.test(value))return value;
  const kind=/^background(?:-color)?$/.test(prop)?'bg':/^color$/.test(prop)?'text':/^(?:border(?:-(?:top|right|bottom|left|color|top-color|right-color|bottom-color|left-color))?|outline(?:-color)?)$/.test(prop)?'border':null;
  if(!kind)return value;
- let out=value.replace(/#[\da-fA-F]{3,8}\b|\b(?:white|black)\b/gi,x=>mapped(x.toLowerCase()==='white'?'#ffffff':x.toLowerCase()==='black'?'#000000':x,kind));
- if(kind==='bg')out=out.replace(/var\(--purple\)/g,'#6741c7');
+ let out=value.replace(/#[\da-fA-F]{3,8}\b|\b(?:white|black)\b/gi,x=>mapped(x.toLowerCase()==='white'?'#ffffff':x.toLowerCase()==='black'?'#000000':x,kind,as));
+ if(kind==='bg')out=out.replace(/var\(--purple\)/g,DARK.button);
  return out;
 }
 function prefix(selector){
@@ -60,12 +83,16 @@ async function generateCSS(){
   src.walkRules(rule=>{
    const ancestors=[];let parent=rule.parent;
    while(parent&&parent.type!=='root'){if(parent.type==='atrule'){if(!['media','supports','container','layer'].includes(parent.name))return;ancestors.unshift(parent)}else return;parent=parent.parent}
-   const declarations=[];
-   for(const node of rule.nodes||[]){if(node.type!=='decl')continue;const value=transform(node.prop,node.value);if(value!==node.value)declarations.push(postcss.decl({prop:node.prop,value,important:node.important}))}
-   if(!declarations.length)return;
-   const copy=postcss.rule({selector:rule.selectors.map(prefix).join(',')});copy.append(...declarations);
-   let nested=copy;for(const parent of ancestors.reverse()){const at=postcss.atRule({name:parent.name,params:parent.params});at.append(nested);nested=at}
-   output.append(nested);
+   // One rule can style a field and a card together, so each role gets its own copy.
+   const groups=new Map();for(const selector of rule.selectors){const as=role(selector);groups.set(as,[...(groups.get(as)||[]),selector])}
+   for(const [as,selectors] of groups){
+    const declarations=[];
+    for(const node of rule.nodes||[]){if(node.type!=='decl'||!painted.test(node.prop))continue;declarations.push(postcss.decl({prop:node.prop,value:transform(node.prop,node.value,as),important:node.important}))}
+    if(!declarations.length)continue;
+    const copy=postcss.rule({selector:selectors.map(prefix).join(',')});copy.append(...declarations);
+    let nested=copy;for(const parent of [...ancestors].reverse()){const at=postcss.atRule({name:parent.name,params:parent.params});at.append(nested);nested=at}
+    output.append(nested);
+   }
   });
  }
  await fs.writeFile(path.join(app,'campus-theme.generated.css'),output.toString()+'\n');
