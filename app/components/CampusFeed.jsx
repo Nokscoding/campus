@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
+import CardPhoto from './CardPhoto';
 import {UNIVERSITIES,universityName} from '../lib/campus-schools';
 
 const DEFAULT_FILTERS={university:'',category:'',currency:'',minPrice:'',maxPrice:'',sort:'shuffle'};
@@ -120,7 +121,7 @@ export default function CampusFeed({initialListings=[],search='',category='',var
 
   {loading&&page===0&&!items.length?<div className="campus-feed-loading" role="status">Recherche des annonces en cours…</div>
    :items.length?<div className="product-grid">{items.map(p=><article className="product-card" key={p.id}>
-   <Link href={'/produit/'+p.id} className="product-photo">{p.images?.[0]?<img src={p.images[0]} alt={p.title} loading="lazy"/>:<div className="product-placeholder">CAMPUS</div>}</Link>
+   <Link href={'/produit/'+p.id} className="product-photo">{p.images?.[0]?<CardPhoto src={p.images[0]} alt={p.title}/>:<div className="product-placeholder">CAMPUS</div>}</Link>
    <div className="product-info">
     {preference&&p.same_university&&<span className="student-match-label">De ton université</span>}
     <div className="campus-product-meta-row">
