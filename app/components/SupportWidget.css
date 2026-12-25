@@ -1,6 +1,6 @@
 .support-launch{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:1050;display:flex;align-items:center;gap:8px;min-height:50px;padding:12px 18px;border:0;border-radius:25px;background:#5935ec;color:#ffffff;font-size:15px;font-weight:800;box-shadow:0 9px 28px rgba(53,33,167,.32);cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s}
 .support-launch.is-away{transform:translateY(90px);opacity:0;pointer-events:none}
-.support-launch b{display:grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:12px;background:#c9501a;font-size:12px}
+.support-launch b{display:grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:12px;background:#c2410c;font-size:12px}
 .support-window{position:fixed;right:20px;bottom:20px;z-index:2900;display:flex;flex-direction:column;width:390px;height:min(640px,calc(100vh - 40px));overflow:hidden;border-radius:22px;background:#ffffff;color:#21183a;box-shadow:0 24px 80px rgba(20,8,56,.34);animation:support-open .28s cubic-bezier(.2,.9,.3,1)}
 .support-window>header{flex:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:0;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px 16px;border:0;background:#25174f;color:#ffffff}
 .support-window-face{position:relative;flex:none;width:44px;height:44px}

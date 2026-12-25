@@ -166,7 +166,7 @@ main,section,article,nav,.hero-copy,.section-heading>div{min-width:0}
 .campus-notification-widget{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
 .campus-bell-trigger{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #e4ddf7;border-radius:13px;background:#f6f2ff;color:#5b39d9;cursor:pointer}
 .campus-bell-trigger:hover,.campus-bell-trigger:focus-visible{background:#ece4ff;outline:2px solid transparent;box-shadow:0 0 0 2px #bcadff}
-.campus-bell-badge{position:absolute;top:-6px;right:-7px;min-width:19px;height:19px;padding:0 4px;border-radius:12px;background:#ef7c32;color:white;display:grid;place-items:center;font-size:10px;font-weight:900;line-height:1}
+.campus-bell-badge{position:absolute;top:-6px;right:-7px;min-width:19px;height:19px;padding:0 4px;border-radius:12px;background:#c2410c;color:white;display:grid;place-items:center;font-size:10px;font-weight:900;line-height:1}
 .campus-bell-panel{position:absolute;top:calc(100% + 14px);right:0;z-index:1500;width:min(370px,calc(100vw - 28px));max-height:min(70vh,560px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:20px;border:1px solid #e8def9;box-shadow:0 20px 60px #28125e29;color:#231837;text-align:left;white-space:normal}
 .campus-bell-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:17px 18px;border-bottom:1px solid #eee9f7}
 .campus-bell-top strong{display:block;font:850 19px Outfit,Arial,sans-serif}
