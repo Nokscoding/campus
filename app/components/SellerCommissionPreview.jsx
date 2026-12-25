@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import {useChristmasOffer} from './CampusChristmasOffer';
 export const SELLER_COMMISSION_RATE=0.10;
 export function computeSellerProceeds(price){
  const value=Number(price);
@@ -13,9 +14,11 @@ export function displaySellerMoney(value,currency='USD'){
 }
 export default function SellerCommissionPreview({price,currency='USD'}){
  const amounts=computeSellerProceeds(price);
+ const holiday=useChristmasOffer();
  return <aside className="campus-seller-fee-preview" aria-label="Commission et montant destiné au vendeur">
-   <div className="campus-seller-fee-heading"><strong>Commission CAMPUS : 10 %</strong><span>Annonce gratuite</span></div>
+   <div className="campus-seller-fee-heading"><strong>Commission habituelle : 10 %</strong><span>Annonce gratuite</span></div>
    <p>CAMPUS retient 10 % du prix du produit <strong>uniquement si la vente aboutit</strong>.</p>
+   {holiday&&<div className="campus-christmas-preview"><strong>🎄 Offre de Noël : 0 % sur ta première vente</strong><p>Si tu n’as jamais encaissé de vente CAMPUS et que ta première vente est encaissée du 25 au 31 décembre inclus (heure de Lubumbashi), tu gardes {amounts?displaySellerMoney(amounts.price,currency):"100 % du prix"}. L’avantage est appliqué automatiquement à l’encaissement. Sinon, les montants habituels ci-dessous s’appliquent.</p></div>}
    {amounts?<div className="campus-seller-fee-breakdown">
      <div><span>Prix de vente</span><strong>{displaySellerMoney(amounts.price,currency)}</strong></div>
      <div><span>Commission CAMPUS (10 %)</span><strong>− {displaySellerMoney(amounts.commission,currency)}</strong></div>

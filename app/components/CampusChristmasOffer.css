@@ -1,0 +1,15 @@
+.campus-christmas-offer{--holiday-bg:#321d68;--holiday-text:#fff;--holiday-soft:#e3d9ff;--holiday-gold:#ffdb8d;display:flex;align-items:center;gap:clamp(18px,3vw,48px);margin:20px clamp(20px,6vw,90px);padding:clamp(18px,3vw,36px);border-radius:24px;background:var(--holiday-bg);color:var(--holiday-text);overflow:hidden}
+.campus-christmas-amount{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--holiday-gold);line-height:1;padding:0 12px}
+.campus-christmas-amount>span{align-self:flex-end;font-size:24px}
+.campus-christmas-amount strong{font-family:Outfit,Arial,sans-serif;font-weight:900;font-size:clamp(52px,7vw,100px);letter-spacing:-.075em}
+.campus-christmas-amount small{font-size:10px;font-weight:800;letter-spacing:.1em;margin-top:8px;white-space:nowrap}
+.campus-christmas-copy{min-width:0;flex:1}
+.campus-christmas-copy .campus-christmas-kicker{font-size:11px;letter-spacing:.1em;font-weight:800;color:var(--holiday-gold);margin:0 0 8px}
+.campus-christmas-copy h2{font-family:Outfit,Arial,sans-serif;font-size:clamp(25px,3vw,42px);margin:0;line-height:1.08;letter-spacing:-.035em;color:var(--holiday-text)}
+.campus-christmas-copy p{font-size:14px;line-height:1.55;color:var(--holiday-soft);margin:8px 0}
+.campus-christmas-terms{color:var(--holiday-soft);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.campus-christmas-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--holiday-bg);background:var(--holiday-gold);padding:14px 19px;font-weight:800;font-size:14px;border-radius:13px;flex:0 0 auto}
+.campus-christmas-cta:focus-visible,.campus-christmas-terms:focus-visible{outline:2px solid var(--holiday-text);outline-offset:4px}
+.campus-christmas-preview{padding:12px 14px;margin:12px 0;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.campus-christmas-preview strong{display:block;color:var(--purple);margin-bottom:5px}
+@media(max-width:680px){.campus-christmas-offer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin:12px 16px;padding:18px 14px;border-radius:18px}.campus-christmas-amount{padding:0}.campus-christmas-amount strong{font-size:50px}.campus-christmas-amount small{font-size:8px}.campus-christmas-copy .campus-christmas-kicker{font-size:9px;letter-spacing:.03em}.campus-christmas-copy h2{font-size:23px}.campus-christmas-copy p{font-size:12px}.campus-christmas-cta{grid-column:1/-1;width:100%;padding:11px}}
