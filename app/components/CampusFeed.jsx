@@ -4,6 +4,7 @@ import {useEffect,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
 import './Quantity.css';
 import {CartButton,FavoriteButton} from './CampusShelf';
+import CardPhoto from './CardPhoto';
 import {UNIVERSITIES,universityName} from '../lib/campus-schools';
 
 const DEFAULT_FILTERS={university:'',category:'',currency:'',minPrice:'',maxPrice:'',sort:'shuffle'};
