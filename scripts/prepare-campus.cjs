@@ -75,7 +75,9 @@ function prefix(selector){
  if(/^html(?=\b|[.#:[\s>+~])/.test(s))return s.replace(/^html/,darkSelector);
  return darkSelector+' '+s;
 }
-async function walk(dir){const out=[];for(const item of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,item.name);if(item.isDirectory())out.push(...await walk(p));else if(item.name.endsWith('.css')&&!item.name.startsWith('campus-theme'))out.push(p)}return out.sort()}
+// Base first, then the shared modern layer, then page and component styles: same order as in the pages.
+const rank=file=>file===path.join(app,'style.css')?0:file===path.join(app,'modern.css')?1:2;
+async function walk(dir){const out=[];for(const item of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,item.name);if(item.isDirectory())out.push(...await walk(p));else if(item.name.endsWith('.css')&&!item.name.startsWith('campus-theme'))out.push(p)}return out.sort((a,b)=>rank(a)-rank(b)||(a<b?-1:1))}
 async function generateCSS(){
  const output=postcss.root();
  for(const file of await walk(app)){

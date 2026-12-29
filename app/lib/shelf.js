@@ -1,5 +1,6 @@
 'use client';
 import {useSyncExternalStore} from 'react';
+import {withStock} from './stock-query';
 /* Favoris et panier, gardés sur l'appareil. Les prix affichés sont toujours relus dans le catalogue. */
 const KEYS={favorites:'campus-favorites-v1',cart:'campus-cart-v1'};
 export const LIMITS={favorites:100,cart:15};
@@ -37,12 +38,12 @@ export const setCartQuantity=(id,quantity)=>write('cart',read('cart').map(x=>x.i
 /* Compare avec le catalogue : prix à jour, produits partis signalés. */
 export async function refreshShelf(sb,list){
  if(!list.length)return [];
- const {data,error}=await sb.from('campus_listings').select('id,title,price,currency,images,condition,category,stock').eq('status','published').in('id',list.map(x=>x.id));
+ const {data,error}=await withStock(ok=>sb.from('campus_listings').select('id,title,price,currency,images,condition,category'+(ok?',stock':'')).eq('status','published').in('id',list.map(x=>x.id)));
  if(error)throw error;
- const live=new Map((data||[]).map(x=>[x.id,x]));
+ const live=new Map((data||[]).map(x=>[x.id,{...x,stock:x.stock??1}]));
  return list.map(x=>{const now=live.get(x.id);return now?{...x,title:now.title,price:Number(now.price),currency:now.currency,image:now.images?.[0]||null,condition:now.condition,stock:now.stock,quantity:Math.min(x.quantity||1,Math.min(20,now.stock)),oldPrice:x.currency===now.currency&&x.price!==Number(now.price)?x.price:null,available:true}:{...x,available:false}});
 }
-export const money=(value,currency)=>Number(value).toLocaleString('fr-FR',{maximumFractionDigits:2})+' '+currency;
+export {priceText as money} from './price';
 
 /* Favoris liés au compte. Première connexion : on réunit ceux de l'appareil et du compte ; ensuite, le compte fait foi. */
 const SYNCED='campus-favorites-account';

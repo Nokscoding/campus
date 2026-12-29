@@ -16,5 +16,8 @@
  100%{opacity:0;transform:translate(40px,-40px) rotate(20deg) scale(.8)}
 }
 @media (prefers-reduced-motion:reduce){
- .campus-fullscreen-loader,.campus-fullscreen-loader .lg-top,.campus-fullscreen-loader .lg-bot{animation:none;transition:none}
+ .campus-fullscreen-loader .lg-top,.campus-fullscreen-loader .lg-bot{animation:none;transition:none}
 }
+/* Réseau faible : si le JavaScript tarde, la page s'affiche quand même au bout de 3 secondes. */
+.campus-fullscreen-loader{animation:campus-loader-leave .3s 3s ease forwards}
+@keyframes campus-loader-leave{to{opacity:0;visibility:hidden}}

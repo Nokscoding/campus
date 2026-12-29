@@ -63,12 +63,12 @@ export default function ProductGallery({images=[],title='Produit'}){
 
  if(!count)return <div className="product-gallery"><div className="product-no-picture">Photo indisponible{allPhotos.length>0&&<button type="button" onClick={retryFailed}>Réessayer</button>}</div></div>;
  return <>
-  <div className="product-gallery">
+  <div className={'product-gallery'+(count===1?' is-single':'')}>
    {photos.map((src,i)=><button className="campus-product-photo-button" type="button" key={src} onClick={()=>setActivePhoto(src)} aria-label={'Voir en grand la photo '+(i+1)+' de '+title}>
      <img key={retrySeed+'-'+(attempts[src]||0)} src={imageSource(src)} alt={'Photo '+(i+1)+' de '+title} loading="eager" decoding="async" fetchPriority={i===0?'high':'auto'} onError={()=>handleError(src,attempts[src]||0)}/>
      {i===0&&<span className="campus-product-photo-hint" aria-hidden="true">Agrandir la photo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5"/></svg></span>}
     </button>)}
-   {photos.length<allPhotos.length&&<button type="button" onClick={retryFailed} style={{gridColumn:'1 / -1',justifySelf:'start',padding:'8px 12px',border:'1px solid #e4dcf5',borderRadius:10,background:'#fff',color:'#5737c7',cursor:'pointer'}}>Réessayer les photos indisponibles</button>}
+   {photos.length<allPhotos.length&&<button type="button" onClick={retryFailed} className="gallery-retry">Réessayer les photos indisponibles</button>}
   </div>
   {open&&createPortal(<div className="campus-photo-lightbox" role="dialog" aria-modal="true" aria-label={'Galerie photo : '+title} onClick={close}>
     <div className="campus-photo-lightbox-top">

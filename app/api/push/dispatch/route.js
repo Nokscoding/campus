@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import {timingSafeEqual} from 'node:crypto';
 import {NextResponse} from 'next/server';
 export const runtime='nodejs';

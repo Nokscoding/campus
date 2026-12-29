@@ -1,5 +1,5 @@
 'use client';
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import Link from 'next/link';
 import {createClient} from '@supabase/supabase-js';
 import CampusSheet from '../../components/CampusSheet';
@@ -29,6 +29,8 @@ export default function RequestOrder({id,title='Ce produit',image=null,price=nul
    setView('error');
   }finally{setBusy(false)}
  }
+ const latest=useRef(null);latest.current=request;
+ useEffect(()=>{const run=()=>latest.current?.();window.addEventListener('campus:order',run);return()=>window.removeEventListener('campus:order',run)},[]);
  const close=()=>setView(null);
  return <>
   {most>1&&!done&&<div className="campus-buy-quantity"><span>Quantité{many&&<><br/><strong>{money(unitPrice*quantity,currency)}</strong></>}</span><Quantity value={quantity} max={most} onChange={setQuantity} disabled={busy}/></div>}

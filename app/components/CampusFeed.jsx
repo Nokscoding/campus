@@ -3,12 +3,14 @@ import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
 import './Quantity.css';
-import {CartButton,FavoriteButton} from './CampusShelf';
-import CardPhoto from './CardPhoto';
-import {UNIVERSITIES,universityName} from '../lib/campus-schools';
+import {CampusIcon} from './CampusIcon';
+import CategoryIcon from './CategoryIcon';
+import ProductCard from './ProductCard';
+import {UNIVERSITIES} from '../lib/campus-schools';
 
 const DEFAULT_FILTERS={university:'',category:'',currency:'',minPrice:'',maxPrice:'',sort:'shuffle'};
 const PAGE_SIZE=24;
+const EMPTY_ICON={'Ordinateurs':'ordinateurs','Téléphones':'telephones','Livres & cours':'livres','Mode':'mode','Accessoires':'accessoires'};
 
 export default function CampusFeed({initialListings=[],search='',category='',variant='home',categoryOptions=[],shuffleSeed='initial'}){
  const [items,setItems]=useState(initialListings);
@@ -27,7 +29,7 @@ export default function CampusFeed({initialListings=[],search='',category='',var
  const categoryChoices=[...new Set([category,...categoryOptions, ...initialListings.map(x=>x.category)].filter(Boolean))];
  const priceValid=!filters.currency||filters.minPrice===''||filters.maxPrice===''||Number(filters.minPrice)<=Number(filters.maxPrice);
  const pageTitle=variant==='category'
-  ?totalCount+' annonce'+(totalCount!==1?'s':'')+' disponible'+(totalCount!==1?'s':'')
+  ?totalCount+' annonce'+(totalCount>1?'s':'')+' disponible'+(totalCount>1?'s':'')
   :search?'Résultats pour « '+search+' »':category?'Annonces : '+category:'À découvrir sur CAMPUS';
 
  useEffect(()=>{setPage(0)},[search,category,variant,filters.university,filters.category,filters.currency,filters.minPrice,filters.maxPrice,filters.sort]);
@@ -71,20 +73,18 @@ export default function CampusFeed({initialListings=[],search='',category='',var
   return()=>{alive=false;clearTimeout(timeout)};
  },[search,selectedCategory,variant,filters.university,filters.currency,filters.minPrice,filters.maxPrice,filters.sort,shuffleSeed,page,priceValid]);
 
- return <section className={variant==='category'?'section category-results':'section listings-section'} id={variant==='category'?'produits':'catalogue'}>
-  <div className="section-heading"><div><span className="overline">{variant==='category'?'ANNONCES DE LA COMMUNAUTÉ':'LES BONS PLANS DU CAMPUS'}</span>
-   <h2>{pageTitle}</h2>
-
-  </div>{variant==='home'&&<Link href="/vendre" className="text-link">Déposer une annonce <span aria-hidden="true">→</span></Link>}</div>
-
+ return <div className="feed">
+  <div className="feed-head"><h2>{pageTitle}</h2>
+   {search&&<Link href="/#catalogue" className="feed-reset">Effacer la recherche</Link>}
+  </div>
   <div className="campus-filters" aria-label="Filtrer les produits">
    <div className="campus-filters-toolbar">
     <button type="button" className={'campus-filter-trigger'+(activeCount?' is-active':'')} aria-expanded={filtersOpen} aria-controls="campus-filter-options" onClick={()=>setFiltersOpen(open=>!open)}>
-     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="8" cy="7" r="2" fill="currentColor" stroke="none"/></svg>
+     <CampusIcon name="sliders" size={19}/>
      Filtres {activeCount>0&&<span className="campus-filter-count">{activeCount}</span>}
     </button>
 
-    <label className="campus-filter-sort">Trier par
+    <label className="campus-filter-sort"><span>Trier par</span>
      <select aria-label="Trier les annonces" value={filters.sort} onChange={e=>updateFilter('sort',e.target.value)}>
       <option value="shuffle">Aléatoire</option><option value="recommended">Pour toi</option><option value="newest">Plus récentes</option>
       <option value="price_asc" disabled={!filters.currency}>Prix croissant (devise)</option><option value="price_desc" disabled={!filters.currency}>Prix décroissant (devise)</option>
@@ -109,36 +109,24 @@ export default function CampusFeed({initialListings=[],search='',category='',var
       </select>
      </label>
      <label>Prix minimum
-      <input type="number" inputMode="decimal" min="0" placeholder={filters.currency?'Minimum':'Choisir une devise'} disabled={!filters.currency} value={filters.minPrice} onChange={e=>updateFilter('minPrice',e.target.value)}/>
+      <input type="number" inputMode="decimal" min="0" placeholder={filters.currency?'Minimum':'Devise d’abord'} disabled={!filters.currency} value={filters.minPrice} onChange={e=>updateFilter('minPrice',e.target.value)}/>
      </label>
      <label>Prix maximum
-      <input type="number" inputMode="decimal" min="0" placeholder={filters.currency?'Maximum':'Choisir une devise'} disabled={!filters.currency} value={filters.maxPrice} onChange={e=>updateFilter('maxPrice',e.target.value)}/>
+      <input type="number" inputMode="decimal" min="0" placeholder={filters.currency?'Maximum':'Devise d’abord'} disabled={!filters.currency} value={filters.maxPrice} onChange={e=>updateFilter('maxPrice',e.target.value)}/>
      </label>
     </div>
     <div className="campus-filters-bottom"><span>Filtre par université pour explorer les ventes des autres campus.</span><button type="button" className="campus-clear-filters" disabled={!activeCount} onClick={resetFilters}>Effacer les filtres</button></div>
    </div>}
-   {activeCount>0&&<div className="campus-filters-active" role="status"><span>{totalCount} annonce{totalCount!==1?'s':''} trouvée{totalCount!==1?'s':''}</span><button type="button" onClick={resetFilters}>Tout voir</button></div>}
+   {activeCount>0&&<div className="campus-filters-active" role="status"><span>{totalCount} annonce{totalCount>1?'s':''} trouvée{totalCount>1?'s':''}</span><button type="button" onClick={resetFilters}>Tout voir</button></div>}
    {loadError&&<p className="campus-filter-error" role="alert">{loadError}</p>}
   </div>
 
   {loading&&page===0&&!items.length?<div className="campus-feed-loading" role="status">Recherche des annonces en cours…</div>
-   :items.length?<div className="product-grid">{items.map(p=><article className="product-card" key={p.id}>
-   <FavoriteButton product={{...p,image:p.images?.[0]||null}}/>
-   <Link href={'/produit/'+p.id} className="product-photo">{p.images?.[0]?<CardPhoto src={p.images[0]} alt={p.title}/>:<div className="product-placeholder">CAMPUS</div>}</Link>
-   <div className="product-info">
-    {preference&&p.same_university&&<span className="student-match-label">De ton université</span>}
-    <div className="campus-product-meta-row">
-     {p.university&&<span className="campus-product-university">{UNIVERSITIES.some(u=>u.value===p.university)?p.university:universityName(p.university)||'Université'}</span>}
-     <span className="product-category">{p.category}</span>
-    </div>
-    <h3><Link href={'/produit/'+p.id}>{p.title}</Link></h3>
-    <div className="campus-price-row"><strong>{Number(p.price).toLocaleString('fr-FR')} {p.currency}</strong><CartButton product={{...p,image:p.images?.[0]||null}}/></div>
-    {p.stock>1&&<span className="campus-stock-left">{p.stock} disponibles</span>}<p>État déclaré : {p.condition}</p>{p.has_issue&&<span className="campus-defect-card-tag">Défaut déclaré par le vendeur</span>}
-   </div></article>)}</div>
-  :<div className="empty-listings"><div className="empty-icon"><svg width="82" height="82" viewBox="0 0 82 82" fill="none" aria-hidden="true"><rect x="11" y="24" width="60" height="45" rx="9" fill="#ded4ff"/><path d="M11 36h60M25 24l8-12h16l8 12" stroke="#5935ec" strokeWidth="4" strokeLinecap="round"/><path d="M35 49h12m-6-6v12" stroke="#5935ec" strokeWidth="4" strokeLinecap="round"/></svg></div>
+   :items.length?<div className={'product-grid'+(loading&&page===0?' is-loading':'')} aria-busy={loading}>{items.map(p=><ProductCard key={p.id} product={p} mine={Boolean(preference&&p.same_university)}/>)}</div>
+  :<div className="empty-listings"><CategoryIcon slug={EMPTY_ICON[selectedCategory]||'tout'} size={72}/>
    <h3>{activeCount||search||category?"Aucune annonce avec ces critères":"Les premiers bons plans arrivent !"}</h3><p>{activeCount||search||category?"Essaie de modifier les filtres ou affiche toutes les annonces.":"La communauté CAMPUS démarre. Sois parmi les premiers à proposer un produit."}</p>
    {activeCount?<button type="button" className="button" onClick={resetFilters}>Réinitialiser les filtres</button>:<Link className="button" href="/vendre">Publier mon annonce</Link>}
   </div>}
   {hasMore&&<div className="campus-feed-pagination"><button type="button" disabled={loading} onClick={()=>setPage(p=>p+1)}>{loading?'Chargement…':'Afficher plus d’annonces'}</button><span>{items.length} sur {totalCount}</span></div>}
- </section>;
+ </div>;
 }

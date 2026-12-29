@@ -1,10 +1,9 @@
 'use client';
+import CampusHeader from '../components/CampusHeader';
+import CampusFooter from '../components/CampusFooter';
 import Link from 'next/link';
 import {useEffect,useMemo,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
-import CampusProfileShortcut from '../components/CampusProfileShortcut';
-import CampusNotificationBell from '../components/CampusNotificationBell';
-import LegalLinks from '../components/LegalLinks';
 import {CampusIcon} from '../components/CampusIcon';
 import './aide.css';
 
@@ -22,7 +21,7 @@ export default function Help(){
  const sb=useMemo(()=>{const u=process.env.NEXT_PUBLIC_SUPABASE_URL,k=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;return u&&k?createClient(u,k):null},[]);
  const [online,setOnline]=useState(false);
  useEffect(()=>{if(!sb)return;let live=true;const check=()=>sb.rpc('campus_support_status').then(({data})=>{if(live)setOnline(Boolean(data?.online))},()=>{});check();const timer=setInterval(check,60000);return()=>{live=false;clearInterval(timer)}},[sb]);
- return <><header className="site-header"><Link href="/" className="brand"><img className="brand-image" src="/brand/campus-clair.webp" width="40" height="40" alt=""/><span>CAMPUS</span></Link><nav><Link href="/" className="nav-explore">Accueil</Link><CampusProfileShortcut/><CampusNotificationBell/></nav></header>
+ return <><CampusHeader/>
  <main className="help-page">
   <section className="help-hero"><h1>Centre d’aide</h1><p>Écris-nous à tout moment. Si personne n’est connecté, ta question attend l’équipe et tu reçois une notification avec la réponse.</p>
    <button type="button" className="button" onClick={()=>window.dispatchEvent(new Event('campus:support-open'))}><CampusIcon name="help"/>Discuter avec un agent</button>
@@ -33,5 +32,5 @@ export default function Help(){
    <a href={'mailto:'+email+'?subject='+encodeURIComponent('Assistance CAMPUS')}><strong>E-mail</strong><span>{email}</span></a>
    <Link href="/contact?motif=bug#signaler-un-bug"><strong>Signaler un bug</strong><span>Une page ou un bouton ne marche pas</span></Link></div>
    <p>Ne donne jamais ton mot de passe ni un code de connexion, même à un agent.</p></section>
- </main><footer className="footer"><strong>CAMPUS by NKS Services</strong><Link href="/">Retour à CAMPUS</Link><LegalLinks/></footer></>;
+ </main><CampusFooter/></>;
 }

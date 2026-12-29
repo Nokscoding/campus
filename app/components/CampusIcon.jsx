@@ -1,4 +1,12 @@
 const PATHS={
+ home:<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z"/>,
+ search:<><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.4-4.4"/></>,
+ chat:<path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.6Z"/>,
+ mail:<><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></>,
+ arrow:<path d="M5 12h14m-6-6 6 6-6 6"/>,
+ back:<path d="M19 12H5m6 6-6-6 6-6"/>,
+ sliders:<><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></>,
+ grid:<><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></>,
  user:<><circle cx="12" cy="8" r="4"/><path d="M4.5 20v-1.6a7.5 7.5 0 0 1 15 0V20"/></>,
  heart:<path d="M12 20.5C7 17 3 13.4 3 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 9 2.2c0 4.2-4 7.8-9 11.3Z"/>,
  cart:<><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12h11l2.4-8.5H6"/></>,

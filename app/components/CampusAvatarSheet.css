@@ -1,6 +1,6 @@
 .campus-avatar-card{display:flex;align-items:center;gap:18px;padding:22px 25px 4px}
 .campus-avatar-card>div{min-width:0}
-.campus-avatar-card strong{display:block;font:800 20px/1.25 Outfit,Arial,sans-serif;overflow-wrap:anywhere}
+.campus-avatar-card strong{display:block;font:800 20px/1.25 var(--f-display);overflow-wrap:anywhere}
 .campus-avatar-edit{position:relative;flex:none;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
 .campus-avatar-edit .campus-avatar-visual{width:84px;height:84px}
 .campus-avatar-edit>span:last-child{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #ffffff;background:#5935ec;color:#ffffff}

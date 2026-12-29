@@ -1,11 +1,9 @@
 'use client';
-import Link from 'next/link';
+import CampusHeader from './CampusHeader';
+import CampusFooter from './CampusFooter';
 import {useCallback,useEffect,useMemo,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
 import {refreshShelf,useShelf} from '../lib/shelf';
-import CampusProfileShortcut from './CampusProfileShortcut';
-import CampusNotificationBell from './CampusNotificationBell';
-import LegalLinks from './LegalLinks';
 import './ShelfPage.css';
 
 export function useFreshShelf(name){
@@ -21,7 +19,7 @@ export function useFreshShelf(name){
  return {sb,items:saved.map(x=>{const now=known.get(x.id);return now?{...now,quantity:Math.min(x.quantity||1,Math.max(1,Math.min(20,now.stock||1)))}:{...x,available:null}}),checking:fresh===null&&saved.length>0&&!error,error,reload};
 }
 export default function ShelfPage({title,children}){
- return <><header className="site-header"><Link href="/" className="brand"><img className="brand-image" src="/brand/campus-clair.webp" width="40" height="40" alt=""/><span>CAMPUS</span></Link><nav><Link href="/" className="nav-explore">Explorer</Link><CampusProfileShortcut/><CampusNotificationBell/></nav></header>
+ return <><CampusHeader/>
  <main className="shelf-page"><h1>{title}</h1>{children}</main>
- <footer className="footer"><strong>CAMPUS by NKS Services</strong><Link href="/">Retour à CAMPUS</Link><LegalLinks/></footer></>;
+ <CampusFooter/></>;
 }
