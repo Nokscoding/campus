@@ -1,4 +1,5 @@
 'use client';
+import {useStockReady} from '../lib/stock-support';
 import CampusHeader from '../components/CampusHeader';
 import CampusFooter from '../components/CampusFooter';
 import Link from 'next/link';
@@ -19,6 +20,7 @@ const QUESTIONS=[
 ];
 export default function Help(){
  const sb=useMemo(()=>{const u=process.env.NEXT_PUBLIC_SUPABASE_URL,k=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;return u&&k?createClient(u,k):null},[]);
+ const stockReady=useStockReady(sb);
  const [online,setOnline]=useState(false);
  useEffect(()=>{if(!sb)return;let live=true;const check=()=>sb.rpc('campus_support_status').then(({data})=>{if(live)setOnline(Boolean(data?.online))},()=>{});check();const timer=setInterval(check,60000);return()=>{live=false;clearInterval(timer)}},[sb]);
  return <><CampusHeader/>
@@ -26,7 +28,7 @@ export default function Help(){
   <section className="help-hero"><h1>Centre d’aide</h1><p>Écris-nous à tout moment. Si personne n’est connecté, ta question attend l’équipe et tu reçois une notification avec la réponse.</p>
    <button type="button" className="button" onClick={()=>window.dispatchEvent(new Event('campus:support-open'))}><CampusIcon name="help"/>Discuter avec un agent</button>
    <span className={'help-status'+(online?' on':'')}>{online?'Un agent est en ligne':'Équipe absente pour le moment'}</span></section>
-  <section className="help-questions"><h2>Questions fréquentes</h2>{QUESTIONS.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+  <section className="help-questions"><h2>Questions fréquentes</h2>{QUESTIONS.filter(([q])=>stockReady||!q.startsWith('J’ai plusieurs exemplaires')).map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
   <section className="help-other"><h2>Autres moyens de nous joindre</h2><div>
    <a href={'https://wa.me/243986410520?text='+encodeURIComponent('Bonjour CAMPUS, j’ai besoin d’aide.')} target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong><span>+243 986 410 520</span></a>
    <a href={'mailto:'+email+'?subject='+encodeURIComponent('Assistance CAMPUS')}><strong>E-mail</strong><span>{email}</span></a>
